@@ -11807,5 +11807,146 @@
       "serving"
     ],
     "summary": "ShowNow is a fine-grained speculative streaming framework for interactive world models that uses playback-time computation to prepare action-conditioned futures before input arrives via shared-history tree execution. Evaluated on a single H100, the deployment reduces median input-to-display latency from 620 to 208 ms and sustains 480p generation at 16 fps with eight prepared futures."
+  },
+  {
+    "paper_id": "arxiv:2611.35534",
+    "title": "SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches",
+    "url": "http://arxiv.org/abs/2611.35534v1",
+    "source": "arxiv",
+    "published_date": "2026-11-26T04:37:44+00:00",
+    "posted_at": "2026-11-30T21:12:18.171606+00:00",
+    "lane": "specdec",
+    "specdec_score": 8,
+    "inference_score": 7,
+    "tags": [
+      "speculative-decoding",
+      "draft-model",
+      "quantization",
+      "kv-cache",
+      "mixture-of-experts"
+    ],
+    "summary": "The paper proposes SpecZip, a system for training speculative decoding draft models on compressed hidden-state caches using PCA and reverse water-filling to allocate bits by variance. DFlash drafters trained with SpecZip retain 99-101% of the BF16 acceptance length across four target models while enabling 1.95-3.25x higher training throughput than online training."
+  },
+  {
+    "paper_id": "arxiv:2611.35587",
+    "title": "Tree Speculative Decoding with In-Call KV Repair on a Commercial Static-Graph NPU",
+    "url": "http://arxiv.org/abs/2611.35587v1",
+    "source": "arxiv",
+    "published_date": "2026-11-26T05:47:30+00:00",
+    "posted_at": "2026-11-30T21:12:18.171606+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 8,
+    "tags": [
+      "speculative-decoding",
+      "verification",
+      "kv-cache",
+      "hardware",
+      "draft-model"
+    ],
+    "summary": "The paper proposes a tree speculative decoding verifier for static-graph NPUs that packs tree branches and KV repair rows into a single fixed-shape call, eliminating separate cache-movement overhead. On the Rebellions ATOM+ NPU, the method beats the fastest linear baseline by 12.2% on Qwen3-4B and 13.2% on Qwen3-8B while cutting board energy per token by up to 11.1%."
+  },
+  {
+    "paper_id": "arxiv:2611.36290",
+    "title": "SpecGUI: Co-Designing Phase-Specialised Speculative Decoding and Visual Token Pruning for Efficient GUI Agents",
+    "url": "http://arxiv.org/abs/2611.36290v1",
+    "source": "arxiv",
+    "published_date": "2026-11-26T15:56:36+00:00",
+    "posted_at": "2026-11-30T21:12:18.171606+00:00",
+    "lane": "specdec",
+    "specdec_score": 10,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "kv-cache"
+    ],
+    "summary": "SpecGUI co-designs phase-specialised speculative decoding with visual token pruning for efficient GUI agent inference. The framework achieves up to 3.35x decoding speedup over autoregressive baselines and prunes 90% of historical visual tokens while retaining 96.8% baseline accuracy."
+  },
+  {
+    "paper_id": "arxiv:2611.36634",
+    "title": "Temporal Expert Caching for Accelerating Inference in MoE Diffusion Language Models",
+    "url": "https://www.semanticscholar.org/paper/931aad28ebbc40467f6ec292b1803c19b5bc71ed",
+    "source": "semantic_scholar",
+    "published_date": "2026-11-26",
+    "posted_at": "2026-11-30T21:12:18.171606+00:00",
+    "lane": "inference",
+    "specdec_score": 2,
+    "inference_score": 9,
+    "tags": [
+      "mixture-of-experts",
+      "kv-cache",
+      "serving"
+    ],
+    "summary": "The method accelerates inference in MoE Diffusion Language Models by exploiting temporal locality across denoising steps through per-expert output caching, weight prefetching, and CPU fallback. It achieves a median 9x end-to-end speedup over HF Accelerate on 12GB GPUs with task accuracy preserved."
+  },
+  {
+    "paper_id": "arxiv:2611.36722",
+    "title": "Mind the Gap: Minimizing Bubbles in Pipeline-Parallel LLM Serving",
+    "url": "http://arxiv.org/abs/2611.36722v1",
+    "source": "arxiv",
+    "published_date": "2026-11-26T23:21:52+00:00",
+    "posted_at": "2026-11-30T21:12:18.171606+00:00",
+    "lane": "inference",
+    "specdec_score": 3,
+    "inference_score": 9,
+    "tags": [
+      "serving",
+      "speculative-decoding"
+    ],
+    "summary": "Headway co-optimizes pipeline-parallel scheduling levers, including prefill chunk size and speculative draft length, to minimize pipeline bubbles. It improves token throughput by 17.5% on average (up to 32.6%) over state-of-the-art serving systems while reducing mean time between output tokens."
+  },
+  {
+    "paper_id": "arxiv:2611.37439",
+    "title": "Parallel-Parallel Speculative Decoding",
+    "url": "http://arxiv.org/abs/2611.37439v1",
+    "source": "arxiv",
+    "published_date": "2026-11-27T13:28:11+00:00",
+    "posted_at": "2026-11-30T21:12:18.171606+00:00",
+    "lane": "specdec",
+    "specdec_score": 10,
+    "inference_score": 10,
+    "tags": [
+      "speculative-decoding",
+      "draft-model",
+      "serving",
+      "hardware"
+    ],
+    "summary": "PaPaSpec decoding is a method that runs a multi-layer latent-conditioned parallel drafter concurrently with target verification using a prefix and depth-causal latent conditioning scheme to hide drafting latency. It accelerates single-request AR generation by 3.44-5.98x on H100 GPUs, improving over DFlash and D-PACE baselines, and shows gains in vLLM serving."
+  },
+  {
+    "paper_id": "arxiv:2611.37561",
+    "title": "DMTP: A Better First Token for Block Drafting via MTP",
+    "url": "http://arxiv.org/abs/2611.37561v1",
+    "source": "arxiv",
+    "published_date": "2026-11-27T14:53:23+00:00",
+    "posted_at": "2026-11-30T21:12:18.171606+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 8,
+    "tags": [
+      "draft-model",
+      "multi-token-prediction",
+      "serving",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "DMTP is a cooperative speculative decoding framework where a native Multi-Token Prediction (MTP) module proposes the first token and injects its hidden state into a parallel drafter (DFlash) to generate the rest of the block. Evaluated on short- and long-context benchmarks, it improves accepted length by up to 35.64% over DFlash2 and boosts workload-serving throughput by 17.10%--23.75% over DFlash."
+  },
+  {
+    "paper_id": "arxiv:2611.37738",
+    "title": "Scaling Engram Inference with Tiered CXL Memory and Cross-Block Execution",
+    "url": "https://www.semanticscholar.org/paper/9e12934d017f7498e7a3bf04b2974ac22019c0ad",
+    "source": "semantic_scholar",
+    "published_date": "2026-11-27",
+    "posted_at": "2026-11-30T21:12:18.171606+00:00",
+    "lane": "inference",
+    "specdec_score": 5,
+    "inference_score": 9,
+    "tags": [
+      "hardware",
+      "serving",
+      "sparsity"
+    ],
+    "summary": "FlexEngram is a decode-focused framework that uses tiered CXL memory placement and dependency-aware heterogeneous execution to hide lookup latency in sparse retrieval blocks. It improves average decode throughput by 3.15% over a VanillaEngram baseline and significantly reduces the per-Engram throughput loss."
   }
 ]
