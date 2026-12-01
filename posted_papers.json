@@ -11948,5 +11948,179 @@
       "sparsity"
     ],
     "summary": "FlexEngram is a decode-focused framework that uses tiered CXL memory placement and dependency-aware heterogeneous execution to hide lookup latency in sparse retrieval blocks. It improves average decode throughput by 3.15% over a VanillaEngram baseline and significantly reduces the per-Engram throughput loss."
+  },
+  {
+    "paper_id": "arxiv:2611.36064",
+    "title": "TrailBlazer-R: Speculative Decoding for Autoregressive Vision-Language-Action Models in Robotics",
+    "url": "https://www.semanticscholar.org/paper/80901911deb1bf0741062da6f95f39fa85f756e4",
+    "source": "semantic_scholar",
+    "published_date": "2026-11-26",
+    "posted_at": "2026-12-01T09:09:49.121291+00:00",
+    "lane": "specdec",
+    "specdec_score": 10,
+    "inference_score": 8,
+    "tags": [
+      "draft-model",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "TrailBlazer-R is a speculative decoding framework for vision-language-action models that uses lightweight drafters to propose candidate actions and a frozen target model for joint verification. Evaluated on LIBERO suites, it achieves 1.42–1.52x task-completion speedups while maintaining success rates comparable to native policies."
+  },
+  {
+    "paper_id": "arxiv:2611.38572",
+    "title": "AdaTree: Serving-Aware Adaptive Tree Construction for Speculative Decoding",
+    "url": "http://arxiv.org/abs/2611.38572v1",
+    "source": "arxiv",
+    "published_date": "2026-11-28T06:33:18+00:00",
+    "posted_at": "2026-12-01T09:09:49.121291+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 8,
+    "tags": [
+      "speculative-decoding",
+      "serving"
+    ],
+    "summary": "AdaTree dynamically adapts tree configurations for speculative decoding based on changing serving conditions like request rate and request characteristics. It predicts execution time and acceptance length to select the optimal tree structure, consistently outperforming chain-based and static tree-based speculative decoding baselines."
+  },
+  {
+    "paper_id": "arxiv:2611.38629",
+    "title": "JS$^2$: Joint Scheduling and Speculative Decoding for Efficient Agentic LLM Inference",
+    "url": "http://arxiv.org/abs/2611.38629v1",
+    "source": "arxiv",
+    "published_date": "2026-11-28T08:09:25+00:00",
+    "posted_at": "2026-12-01T09:09:49.121291+00:00",
+    "lane": "specdec",
+    "specdec_score": 8,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "serving",
+      "batching"
+    ],
+    "summary": "JS$^2$ is a serving system that jointly optimizes speculative decoding and agent-level scheduling to minimize job completion time in agentic LLM workloads. By dynamically switching between SD and non-SD paths based on load estimation, it achieves up to a 2.10x speedup in average job completion time over baselines."
+  },
+  {
+    "paper_id": "arxiv:2611.38735",
+    "title": "Arbora: Candidate-Aware Mixture of Speculators for Block Diffusion Drafters",
+    "url": "http://arxiv.org/abs/2611.38735v1",
+    "source": "arxiv",
+    "published_date": "2026-11-28T10:59:35+00:00",
+    "posted_at": "2026-12-01T09:09:49.121291+00:00",
+    "lane": "specdec",
+    "specdec_score": 10,
+    "inference_score": 8,
+    "tags": [
+      "speculative-decoding",
+      "draft-model",
+      "verification"
+    ],
+    "summary": "Arbora introduces a mixture of speculators and a path scorer for block diffusion drafters in speculative decoding, allowing the target model to verify a tree of high-scoring paths in one pass. It losslessly raises acceptance length by 25.5% and throughput by 21.6% over the DFlash2 baseline."
+  },
+  {
+    "paper_id": "arxiv:2611.39144",
+    "title": "ZenMargin: Margin-Refined Two-Limb FP4 Attention for Long-Context Language Models",
+    "url": "http://arxiv.org/abs/2611.39144v1",
+    "source": "arxiv",
+    "published_date": "2026-11-28T23:02:29+00:00",
+    "posted_at": "2026-12-01T09:09:49.121291+00:00",
+    "lane": "inference",
+    "specdec_score": 2,
+    "inference_score": 10,
+    "tags": [
+      "attention",
+      "long-context",
+      "quantization",
+      "kv-cache",
+      "hardware"
+    ],
+    "summary": "ZenMargin introduces a two-limb FP4 attention mechanism with a margin gate that eliminates the need for full-precision KV cache backups. It achieves 867-967 TFLOPS on an RTX 5090 and 2.1-2.9x higher serving throughput over BF16 baselines while maintaining accuracy across long-context tasks."
+  },
+  {
+    "paper_id": "arxiv:2611.39543",
+    "title": "SplitVerify: CPU-GPU Speculative Verification for Exact Long-Context Decoding",
+    "url": "http://arxiv.org/abs/2611.39543v1",
+    "source": "arxiv",
+    "published_date": "2026-11-29T10:56:00+00:00",
+    "posted_at": "2026-12-01T09:09:49.121291+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "verification",
+      "long-context"
+    ],
+    "summary": "SplitVerify accelerates speculative decoding for long-context inference by partitioning the verification attention computation between the host CPU and GPU to amortize PCIe transfer costs. On A100 and H100 servers with 128K-token contexts, it achieves up to 2.5x higher decoding throughput than a SpecStream reimplementation and 4.3x higher throughput than TriForce."
+  },
+  {
+    "paper_id": "arxiv:2611.39994",
+    "title": "Glimpse: Exploiting Draft Attention for Bandwidth-Efficient Verification in Mobile Edge Speculative Decoding",
+    "url": "http://arxiv.org/abs/2611.39994v1",
+    "source": "arxiv",
+    "published_date": "2026-11-29T19:15:47+00:00",
+    "posted_at": "2026-12-01T09:09:49.121291+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "verification",
+      "hardware",
+      "long-context"
+    ],
+    "summary": "Glimpse is an algorithm-hardware co-design for mobile edge speculative decoding that uses draft model attention scores to selectively load prefix KV cache chunks during a two-pass verification scheme. Evaluated against EAGLE-3, it achieves 1.33-1.74x speedup and 1.40-1.76x energy efficiency across 2K-64K contexts with minimal NPU area overhead."
+  },
+  {
+    "paper_id": "arxiv:2611.40037",
+    "title": "Meet the Future Halfway: Foresight-Guided Speculative Decoding for Looped Transformers",
+    "url": "http://arxiv.org/abs/2611.40037v1",
+    "source": "arxiv",
+    "published_date": "2026-11-29T20:13:15+00:00",
+    "posted_at": "2026-12-01T09:09:49.121291+00:00",
+    "lane": "specdec",
+    "specdec_score": 8,
+    "inference_score": 8,
+    "tags": [
+      "speculative-decoding",
+      "early-exit",
+      "verification"
+    ],
+    "summary": "LoopAhead is a training-free speculative decoding framework for looped transformers that uses early bonus logits to sustain longer drafts and overlaps drafting with shallow verification in a block wavefront pipeline. The method achieves average speedups of 3.75-7.97x over SGLang autoregressive decoding under greedy generation."
+  },
+  {
+    "paper_id": "arxiv:2611.41720",
+    "title": "Fast to Start, Slow to Finish: Revisiting Position-Independent Caching for Reasoning Models",
+    "url": "http://arxiv.org/abs/2611.41720v1",
+    "source": "arxiv",
+    "published_date": "2026-11-30T17:42:25+00:00",
+    "posted_at": "2026-12-01T09:09:49.121291+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "kv-cache",
+      "serving",
+      "long-context"
+    ],
+    "summary": "The paper introduces a training-free position-independent caching (PIC) recipe that reduces cross-chunk attention damage through offline compilation and targeted recomputation, achieving 1.6-2.5x higher peak completion rates than full prefill in serving on an H20 GPU."
+  },
+  {
+    "paper_id": "arxiv:2611.41874",
+    "title": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
+    "url": "http://arxiv.org/abs/2611.41874v1",
+    "source": "arxiv",
+    "published_date": "2026-11-30T18:49:24+00:00",
+    "posted_at": "2026-12-01T09:09:49.121291+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "attention",
+      "kv-cache",
+      "long-context",
+      "serving",
+      "sparsity"
+    ],
+    "summary": "Millie 2 streams model weights and attention data to run a 177B-parameter LLM on a 12 GB phone, using expert prediction and residency-biased attention to prefetch required blocks. The system achieves 9.9 tokens/s generation when answering questions about a million-token document while maintaining model quality across reasoning and coding benchmarks."
   }
 ]
