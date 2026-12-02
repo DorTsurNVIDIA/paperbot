@@ -12122,5 +12122,174 @@
       "sparsity"
     ],
     "summary": "Millie 2 streams model weights and attention data to run a 177B-parameter LLM on a 12 GB phone, using expert prediction and residency-biased attention to prefetch required blocks. The system achieves 9.9 tokens/s generation when answering questions about a million-token document while maintaining model quality across reasoning and coding benchmarks."
+  },
+  {
+    "paper_id": "arxiv:2611.39311",
+    "title": "FastDC: Efficient Execution of Hallucination Detection and Correction for Large Language Models",
+    "url": "https://www.semanticscholar.org/paper/0d385466398fc9f39462bfe61a3036ef7ea57b55",
+    "source": "semantic_scholar",
+    "published_date": "2026-11-29",
+    "posted_at": "2026-12-02T15:51:59.455513+00:00",
+    "lane": "specdec",
+    "specdec_score": 7,
+    "inference_score": 8,
+    "tags": [
+      "serving",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "FastDC is an inference serving system for hallucination detection and correction that shares prefix computation and verifies existing text as speculative candidates. It demonstrates throughput speedups of 1.55x and 1.22x for short and long answers, respectively, and reduces mean job completion time by 34.4% and 18.4%."
+  },
+  {
+    "paper_id": "arxiv:2611.40301",
+    "title": "ReCue: Hidden-State Recycling for Vision-Language Speculative Decoding",
+    "url": "https://www.semanticscholar.org/paper/e9f2ea313ab65208d366bc501e37c8966789836d",
+    "source": "semantic_scholar",
+    "published_date": "2026-11-30",
+    "posted_at": "2026-12-02T15:51:59.455513+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 8,
+    "tags": [
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "ReCue introduces a cache-based draft-tree construction method for vision-language models that recycles visually conditioned hidden states to guide continuation retrieval and tree expansion. It achieves pooled decode speedups of 2.68-3.05x on images and 2.37-2.57x on video over autoregressive decoding."
+  },
+  {
+    "paper_id": "arxiv:2612.00081",
+    "title": "When to Speculate, When to Learn: Workload-Aware Control for Online Self-Evolving Speculative Decoding",
+    "url": "http://arxiv.org/abs/2612.00081v1",
+    "source": "arxiv",
+    "published_date": "2026-11-30T12:07:37+00:00",
+    "posted_at": "2026-12-02T15:51:59.455513+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 8,
+    "tags": [
+      "draft-model",
+      "serving",
+      "speculative-decoding"
+    ],
+    "summary": "The paper presents a controller that jointly decides when to speculate, how much GPU time to allocate to draft model training, and when to stop under a latency target. Across various workloads, the controller improves saturated throughput over static speculation by up to 87.7% and maintains competitive throughput within 4.7% of the best evaluated policy."
+  },
+  {
+    "paper_id": "arxiv:2612.00644",
+    "title": "SpecRouter: Reusable Payoff Prediction for Cost-Aware Speculative Decoding",
+    "url": "http://arxiv.org/abs/2612.00644v1",
+    "source": "arxiv",
+    "published_date": "2026-12-01T00:55:03+00:00",
+    "posted_at": "2026-12-02T15:51:59.455513+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "draft-model",
+      "verification"
+    ],
+    "summary": "SpecRouter introduces ReFit, a method that uses a small predictor and calibrated cost model to dynamically select the most cost-effective drafter for speculative decoding. ReFit achieves 2.75x and 2.95x decoding speedups on Llama-3.1-8B and Qwen3-8B respectively, beating the strongest fixed drafters by 24-30%."
+  },
+  {
+    "paper_id": "arxiv:2612.01575",
+    "title": "Xing-Audio4.0-ASR Technical Report",
+    "url": "http://arxiv.org/abs/2612.01575v1",
+    "source": "arxiv",
+    "published_date": "2026-12-01T11:27:28+00:00",
+    "posted_at": "2026-12-02T15:51:59.455513+00:00",
+    "lane": "specdec",
+    "specdec_score": 8,
+    "inference_score": 8,
+    "tags": [
+      "speculative-decoding",
+      "draft-model"
+    ],
+    "summary": "The paper introduces Domino, a speculative decoding framework that accelerates autoregressive generation using parallel block drafting and low-rank logit-space correction verified by a target model. Evaluated within a speech recognition foundation model, the method claims to accelerate generation by 3.67x-7.98x."
+  },
+  {
+    "paper_id": "arxiv:2612.01605",
+    "title": "Prompt-Based Speculative Decoding for Grammatical Error Correction",
+    "url": "http://arxiv.org/abs/2612.01605v1",
+    "source": "arxiv",
+    "published_date": "2026-12-01T11:48:14+00:00",
+    "posted_at": "2026-12-02T15:51:59.455513+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 8,
+    "tags": [
+      "speculative-decoding",
+      "serving",
+      "draft-model"
+    ],
+    "summary": "The paper studies prompt-based speculative decoding for grammatical error correction by drafting tokens from the input prompt and verifying them with the target model, introducing a position-aware n-gram drafting variant. It evaluates drafting speedup and acceptance rates across various batch sizes, reporting up to a 12.24x speedup at batch size 1 and improved throughput."
+  },
+  {
+    "paper_id": "arxiv:2612.01902",
+    "title": "PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention",
+    "url": "http://arxiv.org/abs/2612.01902v1",
+    "source": "arxiv",
+    "published_date": "2026-12-01T14:25:23+00:00",
+    "posted_at": "2026-12-02T15:51:59.455513+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "attention",
+      "long-context",
+      "sparsity"
+    ],
+    "summary": "PickPack is a training-free context extension method that uses sparse attention operators to map query-key pairs to trained relative positions and skip key blocks dynamically. It demonstrates improved accuracy and up to 1.2x faster inference on Qwen models when processing contexts up to one million tokens."
+  },
+  {
+    "paper_id": "arxiv:2612.01990",
+    "title": "RIVET: Router-Informed, Verifier-Guided Expert Tailoring for MoE Self-Speculative Decoding",
+    "url": "http://arxiv.org/abs/2612.01990v1",
+    "source": "arxiv",
+    "published_date": "2026-12-01T15:06:08+00:00",
+    "posted_at": "2026-12-02T15:51:59.455513+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "draft-model",
+      "mixture-of-experts",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "RIVET is a training-free self-speculative decoding framework for MoE LLMs that constructs sparse draft paths using router statistics and verifier feedback, with the full target model verifying drafts via standard speculative acceptance. Evaluated end-to-end, it achieves up to 1.55x speedup over vanilla MoE autoregressive decoding and retains a larger fraction of its batch-one speedup as batch size increases."
+  },
+  {
+    "paper_id": "arxiv:2612.02036",
+    "title": "SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference",
+    "url": "http://arxiv.org/abs/2612.02036v1",
+    "source": "arxiv",
+    "published_date": "2026-12-01T15:32:00+00:00",
+    "posted_at": "2026-12-02T15:51:59.455513+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 10,
+    "tags": [
+      "kv-cache",
+      "long-context",
+      "quantization",
+      "serving"
+    ],
+    "summary": "SealKV introduces trellis-coded quantization of KV caches in sealed blocks to achieve high-accuracy low-bit compression. Integrated end-to-end into vLLM, it raises peak decode throughput at 64K context to 2.81x that of BF16 at 4 bits and 3.44x at 2 bits."
+  },
+  {
+    "paper_id": "arxiv:2612.02368",
+    "title": "Shorter Sequences, Faster Models: Sequence Length Compression as a Stackable Primitive for LLM Training and Inference",
+    "url": "http://arxiv.org/abs/2612.02368v1",
+    "source": "arxiv",
+    "published_date": "2026-12-01T18:22:21+00:00",
+    "posted_at": "2026-12-02T15:51:59.455513+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "long-context",
+      "kv-cache"
+    ],
+    "summary": "The paper introduces a trainable sequence length compression module that shortens token sequences natively within a decoder-only LLM. It demonstrates that this approach accelerates prefill, decode, and training simultaneously, achieving near-parity in quality at 2x compression and yielding prefill speedups approaching $X^2$ at 1M context."
   }
 ]
