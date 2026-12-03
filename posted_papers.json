@@ -12291,5 +12291,161 @@
       "kv-cache"
     ],
     "summary": "The paper introduces a trainable sequence length compression module that shortens token sequences natively within a decoder-only LLM. It demonstrates that this approach accelerates prefill, decode, and training simultaneously, achieving near-parity in quality at 2x compression and yielding prefill speedups approaching $X^2$ at 1M context."
+  },
+  {
+    "paper_id": "arxiv:2612.00989",
+    "title": "Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers",
+    "url": "https://www.semanticscholar.org/paper/d5d50367d2a909769b0770ccb96edb5f7423a5bc",
+    "source": "semantic_scholar",
+    "published_date": "2026-12-01",
+    "posted_at": "2026-12-03T10:06:49.904196+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 8,
+    "tags": [
+      "draft-model",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "The paper proposes Speculative Loop, a native self-speculation method that uses fewer loop iterations in Loop Transformers to produce draft tokens which are then verified at full depth. The abstract reports up to 1.93x mean speedup in vLLM across multiple checkpoints and benchmarks."
+  },
+  {
+    "paper_id": "arxiv:2612.01806",
+    "title": "Trailblazer: Speculative Trajectory Decoding for Faster Autoregressive Driving VLAs",
+    "url": "https://www.semanticscholar.org/paper/10cee02b0556435d226d01da57fff14c93acd5a4",
+    "source": "semantic_scholar",
+    "published_date": "2026-12-01",
+    "posted_at": "2026-12-03T10:06:49.904196+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "draft-model",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "Trailblazer is a speculative decoding framework for driving VLAs where a lightweight draft head proposes candidate trajectories for a frozen target model to verify in a single parallel pass. Experiments on nuScenes report up to 2.89x decoding speedup and 2.73x end-to-end speedup with minimal error changes."
+  },
+  {
+    "paper_id": "arxiv:2612.02898",
+    "title": "$μ$Smith: An Agentic Factory for the Fastest Specialized LLM Serving Engines",
+    "url": "http://arxiv.org/abs/2612.02898v1",
+    "source": "arxiv",
+    "published_date": "2026-12-01T23:37:33+00:00",
+    "posted_at": "2026-12-03T10:06:49.904196+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 10,
+    "tags": [
+      "serving",
+      "hardware"
+    ],
+    "summary": "The paper presents $\\mu$Smith, an agentic factory that builds specialized LLM serving engines from scratch using coding agents for kernel fusion and overlap. The agent-built engines outperform general-purpose engines like vLLM and TensorRT-LLM, delivering up to 16.0x higher throughput per GPU at equal per-user speed and up to 1.70x faster single-user serving."
+  },
+  {
+    "paper_id": "arxiv:2612.02985",
+    "title": "LinearSpec: Drafting from the Target's Memory for Long-Context Speculative Decoding in Hybrid Vision-Language Models",
+    "url": "http://arxiv.org/abs/2612.02985v1",
+    "source": "arxiv",
+    "published_date": "2026-12-02T01:48:45+00:00",
+    "posted_at": "2026-12-03T10:06:49.904196+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 8,
+    "tags": [
+      "draft-model",
+      "long-context",
+      "speculative-decoding"
+    ],
+    "summary": "LinearSpec proposes a drafter for speculative decoding in hybrid VLMs that reads the target model's existing memory states instead of maintaining its own KV cache, decoding 17% faster than DFlash on 128K-token documents."
+  },
+  {
+    "paper_id": "arxiv:2612.03418",
+    "title": "LoopD: Diffusion Drafting for Looped Language Models",
+    "url": "http://arxiv.org/abs/2612.03418v1",
+    "source": "arxiv",
+    "published_date": "2026-12-02T08:49:18+00:00",
+    "posted_at": "2026-12-03T10:06:49.904196+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "draft-model",
+      "early-exit",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "LoopD is a self-speculative decoding framework for looped language models that uses a shallow loop with low-rank parameters as a parallel diffusion drafter, integrated with a token-tree scheduler to keep drafting off the critical path. It achieves up to 5.76x decoding speedup over autoregressive decoding with bitwise-identical outputs."
+  },
+  {
+    "paper_id": "arxiv:2612.03576",
+    "title": "Far, Not Just Long: What Limits Long-Context Speculative Decoding",
+    "url": "http://arxiv.org/abs/2612.03576v1",
+    "source": "arxiv",
+    "published_date": "2026-12-02T10:35:12+00:00",
+    "posted_at": "2026-12-03T10:06:49.904196+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "draft-model",
+      "long-context",
+      "speculative-decoding",
+      "verification",
+      "serving"
+    ],
+    "summary": "FreeLong is a training-free speculative decoding method that relocates needed text into the drafter's effective attention range for long-context inputs. It raises drafter acceptance by 1.8-2.6x on RULER and achieves 1.6-6.6x decoding speedup over the target-alone baseline in SGLang."
+  },
+  {
+    "paper_id": "arxiv:2612.03651",
+    "title": "AutoCache: Agentic Search for LLM Prefix Cache Compression",
+    "url": "http://arxiv.org/abs/2612.03651v1",
+    "source": "arxiv",
+    "published_date": "2026-12-02T11:32:12+00:00",
+    "posted_at": "2026-12-03T10:06:49.904196+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "kv-cache",
+      "serving",
+      "quantization",
+      "sparsity",
+      "long-context"
+    ],
+    "summary": "AutoCache is an agent-driven framework that automatically discovers and composes compression and reconstruction programs for prefix caches in LLM serving. On the RULER benchmark with 32K context, it achieves 291.1x KV-cache compression on Qwen3.5-9B and 222.6x compression of the total cache memory footprint by exploiting low-rank structures in recurrent states."
+  },
+  {
+    "paper_id": "arxiv:2612.04294",
+    "title": "Cadence: Regulating the Speculation Externality in LLM Serving",
+    "url": "http://arxiv.org/abs/2612.04294v1",
+    "source": "arxiv",
+    "published_date": "2026-12-02T18:31:39+00:00",
+    "posted_at": "2026-12-03T10:06:49.904196+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "serving",
+      "verification"
+    ],
+    "summary": "Cadence is a per-step controller for LLM serving that regulates the speculation externality by capping per-request delay during speculative decoding. Under high load, it raises throughput 1.30x over AR decoding and 1.26x over SGLang's default speculative decoding while cutting the regression rate from 31.4% to 0.53%."
+  },
+  {
+    "paper_id": "doi:10.1145/3801927.3858634",
+    "title": "PaceServe: Priority-Adaptive Coordinated Execution for LLM Inference Tasks",
+    "url": "https://www.semanticscholar.org/paper/0659e0dd8184deb0442f74c1577d9db0b06abc7f",
+    "source": "semantic_scholar",
+    "published_date": "2026-12-14",
+    "posted_at": "2026-12-03T10:06:49.904196+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "batching",
+      "serving"
+    ],
+    "summary": "PaceServe is a two-tier LLM serving system that uses priority-adaptive coordinated execution to balance prefill and decode batches while meeting SLOs. Evaluated against vLLM and Sarathi-Serve, it sustains up to 18% higher request rates at 90% goodput."
   }
 ]
