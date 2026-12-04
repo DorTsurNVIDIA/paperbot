@@ -12447,5 +12447,186 @@
       "serving"
     ],
     "summary": "PaceServe is a two-tier LLM serving system that uses priority-adaptive coordinated execution to balance prefill and decode batches while meeting SLOs. Evaluated against vLLM and Sarathi-Serve, it sustains up to 18% higher request rates at 90% goodput."
+  },
+  {
+    "paper_id": "arxiv:2612.03838",
+    "title": "MiniMesh: Breaking Interconnect, DVFS, and Routing Walls for Distributed LLM Inference on Commodity Apple Silicon Clusters",
+    "url": "https://www.semanticscholar.org/paper/621e3d9ae3ca40d3e95a9d767be07e8730e6d63f",
+    "source": "semantic_scholar",
+    "published_date": "2026-12-02",
+    "posted_at": "2026-12-04T16:53:15.420270+00:00",
+    "lane": "specdec",
+    "specdec_score": 8,
+    "inference_score": 10,
+    "tags": [
+      "speculative-decoding",
+      "verification",
+      "kv-cache",
+      "mixture-of-experts",
+      "hardware",
+      "serving"
+    ],
+    "summary": "MiniMesh is a distributed MLX runtime for commodity Apple Silicon clusters that incorporates Single-Pass Snapshot Rollback (SSR) for (K+1) speculative verification and decode-only GPU keep-warm to overcome interconnect, DVFS, and routing limitations. It achieves 9.35 tok/s on a 27B q8 model (2.64x over stock distributed setup) and 23.63 tok/s on a 35B-A3B MoE model, while preserving bitwise parity and matching 7/10 HumanEval pass rates."
+  },
+  {
+    "paper_id": "arxiv:2612.05048",
+    "title": "Native Draft Architectures for Speculative Decoding in the Coding Era",
+    "url": "http://arxiv.org/abs/2612.05048v1",
+    "source": "arxiv",
+    "published_date": "2026-12-03T05:53:41+00:00",
+    "posted_at": "2026-12-04T16:53:15.420270+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 8,
+    "tags": [
+      "speculative-decoding",
+      "multi-token-prediction",
+      "verification",
+      "draft-model"
+    ],
+    "summary": "Spancast is a native non-Transformer draft architecture for speculative decoding that uses Grouped State Channel and Null-Key Attention with Masked Parallel Tree Decoding to draft code spans in parallel. It surpasses existing learned and retrieval baselines in average acceptance length and lowers inter-token latency across target models while transferring zero-shot to unseen targets."
+  },
+  {
+    "paper_id": "arxiv:2612.05210",
+    "title": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding",
+    "url": "http://arxiv.org/abs/2612.05210v1",
+    "source": "arxiv",
+    "published_date": "2026-12-03T08:16:41+00:00",
+    "posted_at": "2026-12-04T16:53:15.420270+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "draft-model",
+      "verification",
+      "serving"
+    ],
+    "summary": "SpecWAM introduces a draft-and-correct speculative decoding framework where a draft student proposes an action chunk and a frozen teacher model verifies it in a single batched call. It outperforms standard speculative decoding by 18.84% on RoboTwin 2.0 and achieves up to 23.7x speedup over the ten-step teacher."
+  },
+  {
+    "paper_id": "arxiv:2612.05252",
+    "title": "CurveK: Throughput-Curve Estimation for Batched Speculative Decoding",
+    "url": "http://arxiv.org/abs/2612.05252v1",
+    "source": "arxiv",
+    "published_date": "2026-12-03T08:39:25+00:00",
+    "posted_at": "2026-12-04T16:53:15.420270+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "draft-model",
+      "verification",
+      "serving"
+    ],
+    "summary": "CurveK dynamically selects the draft length in batched speculative decoding by estimating the batch throughput curve from accepted-token depths returned by the verifier. The method requires no additional training and demonstrates throughput improvements over baselines in vLLM across diverse workloads."
+  },
+  {
+    "paper_id": "arxiv:2612.05572",
+    "title": "LOON: Efficient Self-Speculative Decoding for Looped Language Models on Mobile NPUs",
+    "url": "http://arxiv.org/abs/2612.05572v1",
+    "source": "arxiv",
+    "published_date": "2026-12-03T12:26:39+00:00",
+    "posted_at": "2026-12-04T16:53:15.420270+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "hardware",
+      "kv-cache",
+      "verification",
+      "serving"
+    ],
+    "summary": "LOON is a training-free inference system that accelerates self-speculative decoding for looped language models on mobile NPUs via step-based batching (StepPack), round-aware KV-cache management (RoundKV), and early draft verification using sparse output projection rows (TileCheck). Evaluated across 27 phone-model-benchmark combinations, it delivers 1.31x to 3.94x decode throughput over the fastest baselines with no significant accuracy loss and lower estimated energy per request."
+  },
+  {
+    "paper_id": "arxiv:2612.05672",
+    "title": "Beyond the Drafting Boundary: Bi-Grained Self-Speculative Decoding via Verifier-Aligned Draft Subnets",
+    "url": "http://arxiv.org/abs/2612.05672v1",
+    "source": "arxiv",
+    "published_date": "2026-12-03T13:23:02+00:00",
+    "posted_at": "2026-12-04T16:53:15.420270+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 8,
+    "tags": [
+      "draft-model",
+      "sparsity",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "Bi-SSD is a training-free self-speculative decoding framework that finds verifier-aligned draft subnets via block and channel pruning inside the target model, using exact batched verification to preserve output distribution. It improves practical inference throughput by reducing redundant draft-side computation without additional training or an independent draft model."
+  },
+  {
+    "paper_id": "arxiv:2612.05815",
+    "title": "RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement",
+    "url": "http://arxiv.org/abs/2612.05815v1",
+    "source": "arxiv",
+    "published_date": "2026-12-03T14:33:49+00:00",
+    "posted_at": "2026-12-04T16:53:15.420270+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "serving",
+      "kv-cache",
+      "hardware"
+    ],
+    "summary": "RSInfer is an LLM serving engine re-architected for fast, safe, and accountable recursive self-improvement, decoupling state from logic to enable in-place code reloads. It demonstrates 32x-99x faster restarts than vLLM/SGLang and 19.0%-31.8% higher output throughput on unseen traces across multi-GPU campaigns."
+  },
+  {
+    "paper_id": "arxiv:2612.05921",
+    "title": "XPool: A Zero-Redundancy, Near-Zero-Overhead Multi-Tier KV Pool for Sparse-Attention LLM Serving",
+    "url": "http://arxiv.org/abs/2612.05921v1",
+    "source": "arxiv",
+    "published_date": "2026-12-03T15:31:39+00:00",
+    "posted_at": "2026-12-04T16:53:15.420270+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 10,
+    "tags": [
+      "kv-cache",
+      "serving",
+      "sparsity",
+      "attention",
+      "hardware"
+    ],
+    "summary": "XPool is a zero-redundancy multi-tier KV pool for sparse-attention LLM serving that expands distinct KV capacity by storing entries in one tier and manages data movement with custom managers. It delivers up to 3.44x active decode batch size and 62.6% higher throughput over GPU-only serving on an eight-GPU server."
+  },
+  {
+    "paper_id": "arxiv:2612.06227",
+    "title": "HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding",
+    "url": "http://arxiv.org/abs/2612.06227v1",
+    "source": "arxiv",
+    "published_date": "2026-12-03T18:31:56+00:00",
+    "posted_at": "2026-12-04T16:53:15.420270+00:00",
+    "lane": "specdec",
+    "specdec_score": 10,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "verification",
+      "draft-model"
+    ],
+    "summary": "HEADSTART overlaps drafting and verification in speculative decoding by using a lightweight probe on intermediate verifier representations to predict rejection positions and prepare outcome-conditioned draft continuations. It improves AR-normalized speedup over sequential drafting by up to 54 and 44 percentage points with DFlash and DSpark, respectively, on a single H200."
+  },
+  {
+    "paper_id": "arxiv:2612.06276",
+    "title": "Not Every Token Deserves Softmax",
+    "url": "http://arxiv.org/abs/2612.06276v1",
+    "source": "arxiv",
+    "published_date": "2026-12-03T18:52:12+00:00",
+    "posted_at": "2026-12-04T16:53:15.420270+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "attention",
+      "kv-cache",
+      "long-context"
+    ],
+    "summary": "Ark is an attention architecture that routes each token to either a KV cache or a fixed-size recurrent state, reducing memory usage by up to 90% compared to Transformers and achieving 1.8x to 3.8x faster long-context decoding at 64K context length."
   }
 ]
