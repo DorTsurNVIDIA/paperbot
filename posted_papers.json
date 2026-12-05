@@ -12700,5 +12700,22 @@
       "attention"
     ],
     "summary": "The method uses automated kernel engineering to optimize inference for biomolecular models, providing Exact, Fast, and Big modes. Exact mode ran the forward pass 1.6x faster on average, Fast mode 4.1x faster on average, and Big mode enabled larger inputs to fit in single-node GPU memory."
+  },
+  {
+    "paper_id": "arxiv:2612.05714",
+    "title": "Optimizing LLM Inference on Heterogeneous Edge SoCs with Operator-Level Controls",
+    "url": "https://www.semanticscholar.org/paper/8fb9f753fb9e16fa4c432c4479cfea17491a7c0a",
+    "source": "semantic_scholar",
+    "published_date": "2026-12-03",
+    "posted_at": "2026-12-05T17:00:54.505567+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "hardware",
+      "serving",
+      "quantization"
+    ],
+    "summary": "The paper presents a two-stage framework for shape-aware matrix multiplication placement across CPU and NPU configurations on heterogeneous edge SoCs for LLM inference. It reports improving average prefill/decode throughput by 32.9%/20.2% over a shape-unaware strategy and 253.8%/12.6% over a CPU-only strategy across 18 model-quantization pairs."
   }
 ]
