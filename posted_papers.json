@@ -12717,5 +12717,56 @@
       "quantization"
     ],
     "summary": "The paper presents a two-stage framework for shape-aware matrix multiplication placement across CPU and NPU configurations on heterogeneous edge SoCs for LLM inference. It reports improving average prefill/decode throughput by 32.9%/20.2% over a shape-unaware strategy and 253.8%/12.6% over a CPU-only strategy across 18 model-quantization pairs."
+  },
+  {
+    "paper_id": "arxiv:2612.07603",
+    "title": "Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving",
+    "url": "http://arxiv.org/abs/2612.07603v1",
+    "source": "arxiv",
+    "published_date": "2026-12-04T14:57:40+00:00",
+    "posted_at": "2026-12-07T21:43:12.567884+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "kv-cache",
+      "serving",
+      "quantization",
+      "sparsity"
+    ],
+    "summary": "StateTier introduces a slot-efficient recurrent state caching method for hybrid LLM serving that runs exact fp32 running states and rests compressed int8 checkpoints. The method preserves fp32 accuracy and delivers up to 2.2x the serving throughput of the best exact configuration of SGLang on production hybrid models."
+  },
+  {
+    "paper_id": "arxiv:2612.07680",
+    "title": "Rider: Effective Acceleration of Rollback-Capable Diffusion Language Models",
+    "url": "http://arxiv.org/abs/2612.07680v1",
+    "source": "arxiv",
+    "published_date": "2026-12-04T15:44:26+00:00",
+    "posted_at": "2026-12-07T21:43:12.567884+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "kv-cache",
+      "serving"
+    ],
+    "summary": "Rider is a rollback-aware inference method for diffusion language models that caches and reuses KV states for consistent predictions while periodically recomputing them to maintain revision capability. It achieves up to a 7.50x speedup over native decoding with 73.31 percent fewer decoding steps across multiple models and benchmarks."
+  },
+  {
+    "paper_id": "arxiv:2612.07902",
+    "title": "CENT$: Cost-Efficient Token Serving at Scale",
+    "url": "http://arxiv.org/abs/2612.07902v1",
+    "source": "arxiv",
+    "published_date": "2026-12-04T18:09:30+00:00",
+    "posted_at": "2026-12-07T21:43:12.567884+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "kv-cache",
+      "hardware",
+      "serving"
+    ],
+    "summary": "CENTS is a remote KV caching system that co-designs CXL-hybrid memory hardware and serving software for cost-efficient token serving, retaining 82.7-95.2% of DRAM-only throughput while achieving 1.70-2.04x higher throughput than optimized software-managed baselines."
   }
 ]
