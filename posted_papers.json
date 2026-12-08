@@ -12768,5 +12768,167 @@
       "serving"
     ],
     "summary": "CENTS is a remote KV caching system that co-designs CXL-hybrid memory hardware and serving software for cost-efficient token serving, retaining 82.7-95.2% of DRAM-only throughput while achieving 1.70-2.04x higher throughput than optimized software-managed baselines."
+  },
+  {
+    "paper_id": "arxiv:2612.07885",
+    "title": "No Silver Bullets for Top-Ranked ARC-AGI-2&3 Agents",
+    "url": "https://www.semanticscholar.org/paper/f238fd8a5de7bf33167f00dd8ab1f4bf5faeef3a",
+    "source": "semantic_scholar",
+    "published_date": "2026-12-04",
+    "posted_at": "2026-12-08T06:36:33.694636+00:00",
+    "lane": "specdec",
+    "specdec_score": 6,
+    "inference_score": 8,
+    "tags": [
+      "speculative-decoding",
+      "draft-model",
+      "quantization",
+      "mixture-of-experts",
+      "serving",
+      "sparsity"
+    ],
+    "summary": "This paper presents an ARC-AGI coding-agent system that employs a trained speculative drafter to improve decoding throughput for a 176B-parameter LLM alongside expert pruning, quantization, and sparse-attention memory optimizations. The system achieved high scores on ARC-AGI-2 and ARC-AGI-3 leaderboards using these combined inference efficiency techniques."
+  },
+  {
+    "paper_id": "arxiv:2612.08211",
+    "title": "SPIRIT: Speed-Driven Online Adaptation for Self-Speculative Decoding",
+    "url": "http://arxiv.org/abs/2612.08211v1",
+    "source": "arxiv",
+    "published_date": "2026-12-04T19:04:23+00:00",
+    "posted_at": "2026-12-08T06:36:33.694636+00:00",
+    "lane": "specdec",
+    "specdec_score": 10,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "draft-model",
+      "early-exit",
+      "verification",
+      "serving"
+    ],
+    "summary": "SPIRIT is an online adaptation framework for self-speculative decoding that optimizes realized decode throughput by identifying effective layer-skipping draft configurations using window-level runtime feedback. It reports up to 1.74x speedup with FP16 self-drafts and 2.48x with NF4 self-drafts while preserving the target model's output distribution."
+  },
+  {
+    "paper_id": "arxiv:2612.08874",
+    "title": "LoopTransX: Lossless Acceleration of Looped Transformer Decoding on Mobile NPUs",
+    "url": "http://arxiv.org/abs/2612.08874v1",
+    "source": "arxiv",
+    "published_date": "2026-12-05T13:20:34+00:00",
+    "posted_at": "2026-12-08T06:36:33.694636+00:00",
+    "lane": "specdec",
+    "specdec_score": 7,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "hardware",
+      "kv-cache"
+    ],
+    "summary": "LoopTransX losslessly accelerates Looped Transformer decoding on mobile NPUs by drafting multiple tokens without successive model predictions and adaptively deferring remaining loops. It achieves overall speedups of 3.30-5.72x over vanilla autoregressive decoding and 2.22-3.88x over the strongest self-speculative decoding baselines while producing identical token sequences."
+  },
+  {
+    "paper_id": "arxiv:2612.09298",
+    "title": "Once Generated, Many Times Served: Characterizing and Exploiting Content Recycling in Deep Research Agent Inference",
+    "url": "http://arxiv.org/abs/2612.09298v1",
+    "source": "arxiv",
+    "published_date": "2026-12-06T01:37:21+00:00",
+    "posted_at": "2026-12-08T06:36:33.694636+00:00",
+    "lane": "specdec",
+    "specdec_score": 8,
+    "inference_score": 9,
+    "tags": [
+      "attention",
+      "draft-model",
+      "kv-cache",
+      "serving",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "The paper proposes copy-rate-routed speculative decoding, which uses a linear probe on the target model's prompt-final hidden state to select a drafter per call, alongside attention-guided selective recomputation of reused tokens. Evaluated on deep research agent workloads, the combined approach cuts end-to-end latency by 17.0-23.8% over the strongest prior serving stack and up to 1.82x over vanilla vLLM with no loss in report quality."
+  },
+  {
+    "paper_id": "arxiv:2612.09566",
+    "title": "EAAR: Reliability-Controlled Verification for Visual Autoregressive Speculative Decoding",
+    "url": "http://arxiv.org/abs/2612.09566v1",
+    "source": "arxiv",
+    "published_date": "2026-12-06T09:43:39+00:00",
+    "posted_at": "2026-12-08T06:36:33.694636+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 6,
+    "tags": [
+      "verification",
+      "speculative-decoding"
+    ],
+    "summary": "EAAR is a training-free verifier-side policy for visual autoregressive speculative decoding that uses an entropy-scheduled hard local-support gate to control inexact candidate acceptance. It achieves step compression ranging from 3.69x to 4.80x across standard image generation benchmarks without retraining."
+  },
+  {
+    "paper_id": "arxiv:2612.10052",
+    "title": "Training at Long Context via an Adaptive-Size Refreshable Memory",
+    "url": "http://arxiv.org/abs/2612.10052v1",
+    "source": "arxiv",
+    "published_date": "2026-12-06T22:16:54+00:00",
+    "posted_at": "2026-12-08T06:36:33.694636+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "kv-cache",
+      "long-context",
+      "serving"
+    ],
+    "summary": "The method proposes Refreshable Memory (RefMem), which turns the KV cache into an adaptive-size recurrent state by re-assessing key-value pairs against the latest query at window boundaries. The abstract claims that RefMem serves up to 6x more requests at once and achieves 2.2x throughput on SGLang while maintaining accuracy on long-context benchmarks."
+  },
+  {
+    "paper_id": "arxiv:2612.10091",
+    "title": "Tokens in the Bank: Cumulative Deadlines and Slack Reserves for Chunked-Prefill LLM Serving",
+    "url": "http://arxiv.org/abs/2612.10091v1",
+    "source": "arxiv",
+    "published_date": "2026-12-06T23:09:53+00:00",
+    "posted_at": "2026-12-08T06:36:33.694636+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "batching",
+      "serving"
+    ],
+    "summary": "Reservoir is a chunked-prefill LLM serving scheduler that uses cumulative token deadlines and a slack reserve to absorb mispredictions. Serving Qwen2.5-7B with vLLM at 85% load, it raises goodput by 19.9% over per-token deadlines and improves TTFT attainment from 69.6% to 82.7%."
+  },
+  {
+    "paper_id": "arxiv:2612.10463",
+    "title": "Sillage: Fast Serving of Block-Diffusion Mixture-of-Experts Language Models",
+    "url": "http://arxiv.org/abs/2612.10463v1",
+    "source": "arxiv",
+    "published_date": "2026-12-07T06:58:43+00:00",
+    "posted_at": "2026-12-08T06:36:33.694636+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "kv-cache",
+      "mixture-of-experts",
+      "serving",
+      "hardware"
+    ],
+    "summary": "Sillage is a serving framework for diffusion Mixture-of-Experts LLMs that uses a freeze-aware asynchronous block-decoding engine and expert-parallel megakernels to optimize GPU utilization. In offline inference it achieves 2.8-4.2x speedup over SGLang on 16B models, and in online serving it sustains 2.2-7.8x the saturated request rate."
+  },
+  {
+    "paper_id": "arxiv:2612.10513",
+    "title": "LoopSeer: Budgeted Forest Verification for Looped Mixture-of-Experts Language Models",
+    "url": "http://arxiv.org/abs/2612.10513v1",
+    "source": "arxiv",
+    "published_date": "2026-12-07T07:33:33+00:00",
+    "posted_at": "2026-12-08T06:36:33.694636+00:00",
+    "lane": "specdec",
+    "specdec_score": 10,
+    "inference_score": 9,
+    "tags": [
+      "draft-model",
+      "mixture-of-experts",
+      "serving",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "LoopSeer is a lossless, training-free speculative decoding framework for Looped MoE models that aligns drafter features across loop stages, uses budgeted tree verification based on survival scores, and verifies passes synchronously via causal short convolution windows. It delivers up to 2.37x single-request speedup and 1.47x to 2.22x batched speedup on reasoning and coding benchmarks."
   }
 ]
