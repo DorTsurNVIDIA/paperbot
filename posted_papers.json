@@ -12930,5 +12930,81 @@
       "verification"
     ],
     "summary": "LoopSeer is a lossless, training-free speculative decoding framework for Looped MoE models that aligns drafter features across loop stages, uses budgeted tree verification based on survival scores, and verifies passes synchronously via causal short convolution windows. It delivers up to 2.37x single-request speedup and 1.47x to 2.22x batched speedup on reasoning and coding benchmarks."
+  },
+  {
+    "paper_id": "arxiv:2612.11196",
+    "title": "SALT: Fail-Fast Session Admission for Prefix-Cached LLM Serving under Overload",
+    "url": "http://arxiv.org/abs/2612.11196v1",
+    "source": "arxiv",
+    "published_date": "2026-12-07T14:34:07+00:00",
+    "posted_at": "2026-12-08T20:15:14.074021+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "serving",
+      "kv-cache",
+      "batching"
+    ],
+    "summary": "SALT is a session admission control scheme for LLM serving that sizes session windows using online-learned KV-cache footprint estimates to prevent metastable overload collapses. It improves goodput after overload by 6.7x over a default vLLM scheduler and starts 2.5-3.4x as many sessions within first-token latency objectives compared to parking-based controllers."
+  },
+  {
+    "paper_id": "arxiv:2612.11484",
+    "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+    "url": "http://arxiv.org/abs/2612.11484v1",
+    "source": "arxiv",
+    "published_date": "2026-12-07T16:59:01+00:00",
+    "posted_at": "2026-12-08T20:15:14.074021+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "attention",
+      "hardware",
+      "kv-cache",
+      "long-context",
+      "mixture-of-experts",
+      "serving",
+      "sparsity"
+    ],
+    "summary": "MiniMax-M4 is an open-weight MoE model optimized for compute efficiency using hardware-aware model design, MiniMax Sparse Attention 2, and MFlashKV for SSD KV-cache offloading. The abstract claims it achieves higher throughput and lower latency than many smaller open-weight models on specific Ascend and Nvidia hardware."
+  },
+  {
+    "paper_id": "arxiv:2612.11533",
+    "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+    "url": "http://arxiv.org/abs/2612.11533v1",
+    "source": "arxiv",
+    "published_date": "2026-12-07T17:23:36+00:00",
+    "posted_at": "2026-12-08T20:15:14.074021+00:00",
+    "lane": "specdec",
+    "specdec_score": 10,
+    "inference_score": 10,
+    "tags": [
+      "speculative-decoding",
+      "verification",
+      "draft-model",
+      "kv-cache",
+      "hardware"
+    ],
+    "summary": "LoopMax is a speculative decoding framework for looped Transformers that drafts multiple tokens at shallow depth using the target model's pretrained weights and prefix KV cache, verified through recurrent depths. The method achieves a 9.9x average decoding speedup with a mean acceptance length exceeding 16 tokens across three looped transformers and seven benchmarks."
+  },
+  {
+    "paper_id": "arxiv:2612.11674",
+    "title": "Sieve: Adaptive Late Materialization of FP8 KV for Sparse-Attention Prefill",
+    "url": "http://arxiv.org/abs/2612.11674v1",
+    "source": "arxiv",
+    "published_date": "2026-12-07T18:49:45+00:00",
+    "posted_at": "2026-12-08T20:15:14.074021+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "attention",
+      "kv-cache",
+      "serving",
+      "sparsity",
+      "hardware"
+    ],
+    "summary": "Sieve is a sparse attention operator that adaptively late-materializes FP8 KV cache entries to BF16 during prefill, hiding the conversion cost within a persistent GPU kernel. On agentic trace prefills, it reports 1.43x faster execution on append-only steps and 1.32x faster on average compared to whole-context conversion followed by FlashMLA."
   }
 ]
