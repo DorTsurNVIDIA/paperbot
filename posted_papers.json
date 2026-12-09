@@ -13006,5 +13006,72 @@
       "hardware"
     ],
     "summary": "Sieve is a sparse attention operator that adaptively late-materializes FP8 KV cache entries to BF16 during prefill, hiding the conversion cost within a persistent GPU kernel. On agentic trace prefills, it reports 1.43x faster execution on append-only steps and 1.32x faster on average compared to whole-context conversion followed by FlashMLA."
+  },
+  {
+    "paper_id": "arxiv:2612.08581",
+    "title": "EdgeWAM: An Efficient One-Step World Action Model for Low-Cost Edge Device Manipulation",
+    "url": "https://www.semanticscholar.org/paper/c6797092570be59aa8f356cfabdfc68fac59c9d9",
+    "source": "semantic_scholar",
+    "published_date": "2026-12-05",
+    "posted_at": "2026-12-09T04:24:34.013208+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "hardware",
+      "serving"
+    ],
+    "summary": "EdgeWAM accelerates World Action Model inference on edge devices by retaining only shallow video backbone blocks and replacing iterative denoising with a kinematics-aware one-step decoder. It achieves 8.6x faster action chunk generation compared to a baseline, running at 122 ms per chunk on a Jetson Orin NX."
+  },
+  {
+    "paper_id": "arxiv:2612.11103",
+    "title": "RUAcc-3D: Toward Practical Robot-Use Agents via Chip and Harness Co-Design",
+    "url": "https://www.semanticscholar.org/paper/ae4d9cf8de7dd0c56ff85152d296fad8d5d4a9b5",
+    "source": "semantic_scholar",
+    "published_date": "2026-12-07",
+    "posted_at": "2026-12-09T04:24:34.013208+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "hardware",
+      "serving",
+      "kv-cache",
+      "long-context"
+    ],
+    "summary": "The paper proposes a 3D-stacked DRAM accelerator and agent harness co-design to overcome memory-bandwidth bottlenecks in LLM decoding for robot-use agents. It reports a 56.4x total inference speedup on RoboDojo, reducing task time from 160 minutes to under 3 minutes."
+  },
+  {
+    "paper_id": "arxiv:2612.12029",
+    "title": "Rearchitecting the KV Cache for On-CPU LLM Serving",
+    "url": "http://arxiv.org/abs/2612.12029v1",
+    "source": "arxiv",
+    "published_date": "2026-12-07T20:18:37+00:00",
+    "posted_at": "2026-12-09T04:24:34.013208+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "kv-cache",
+      "quantization",
+      "serving"
+    ],
+    "summary": "TileKV rearchitects the KV cache for on-CPU LLM serving by sharing prefix reads across attention computations and storing cached KV as INT8 to avoid type conversion. It improves goodput over vLLM on Intel AMX CPUs by up to 48.3x."
+  },
+  {
+    "paper_id": "arxiv:2612.12290",
+    "title": "textGrain: Entropy-Calibrated Watermarking for Language Model Text",
+    "url": "http://arxiv.org/abs/2612.12290v1",
+    "source": "arxiv",
+    "published_date": "2026-12-08T01:25:04+00:00",
+    "posted_at": "2026-12-09T04:24:34.013208+00:00",
+    "lane": "specdec",
+    "specdec_score": 8,
+    "inference_score": 7,
+    "tags": [
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "The paper introduces an unbiased watermarking method that formulates watermarking as entropy-regularized optimal transport and integrates it with speculative sampling to reduce computational cost. It evaluates the method across a range of settings, demonstrating competitive trade-offs between detection power and generation diversity without fabricating specific numerical results."
   }
 ]
