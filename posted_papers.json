@@ -13073,5 +13073,74 @@
       "verification"
     ],
     "summary": "The paper introduces an unbiased watermarking method that formulates watermarking as entropy-regularized optimal transport and integrates it with speculative sampling to reduce computational cost. It evaluates the method across a range of settings, demonstrating competitive trade-offs between detection power and generation diversity without fabricating specific numerical results."
+  },
+  {
+    "paper_id": "arxiv:2612.13265",
+    "title": "How Predictable Is Expert Routing in MoE Models?",
+    "url": "http://arxiv.org/abs/2612.13265v1",
+    "source": "arxiv",
+    "published_date": "2026-12-08T14:26:19+00:00",
+    "posted_at": "2026-12-09T23:20:38.724873+00:00",
+    "lane": "specdec",
+    "specdec_score": 6,
+    "inference_score": 8,
+    "tags": [
+      "mixture-of-experts",
+      "speculative-decoding",
+      "verification",
+      "hardware"
+    ],
+    "summary": "The paper formalizes expert routing prediction in MoE models for future decoding steps, using a trained predictor to forecast expert activation and enable proactive caching. This routing prediction saves 12% to 14% of modeled decode time when caching experts over a slow link."
+  },
+  {
+    "paper_id": "arxiv:2612.13518",
+    "title": "OverDrive: Fast and Fresh Serving of Vision-Language Driving Programs on Camera Streams",
+    "url": "http://arxiv.org/abs/2612.13518v1",
+    "source": "arxiv",
+    "published_date": "2026-12-08T17:07:31+00:00",
+    "posted_at": "2026-12-09T23:20:38.724873+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "serving",
+      "hardware"
+    ],
+    "summary": "OverDrive is a system that analyzes vision-language driving programs to search for faster implementations and produce schedules that keep trajectories fresh on camera streams. It achieves single-frame speedups of 1.5-1.9x on four driving programs and increases the fraction of time a fresh trajectory is held from at most 3% to 49-63%."
+  },
+  {
+    "paper_id": "arxiv:2612.13607",
+    "title": "TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack Scale",
+    "url": "http://arxiv.org/abs/2612.13607v1",
+    "source": "arxiv",
+    "published_date": "2026-12-08T18:01:46+00:00",
+    "posted_at": "2026-12-09T23:20:38.724873+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "kv-cache",
+      "serving",
+      "hardware"
+    ],
+    "summary": "TraCT is a rack-scale LLM serving system that uses CXL shared memory to unify KV cache handoff and prefix reuse without cross-host atomics. It achieves 2.6x lower average TTFT and 1.9x higher goodput than LMCache on a 1P1D ShareGPT workload."
+  },
+  {
+    "paper_id": "arxiv:2612.13627",
+    "title": "Blaze: Portable ML Compilation From Plain Loops for Humans and Agents",
+    "url": "http://arxiv.org/abs/2612.13627v1",
+    "source": "arxiv",
+    "published_date": "2026-12-08T18:14:05+00:00",
+    "posted_at": "2026-12-09T23:20:38.724873+00:00",
+    "lane": "inference",
+    "specdec_score": 3,
+    "inference_score": 8,
+    "tags": [
+      "hardware",
+      "serving",
+      "quantization",
+      "speculative-decoding"
+    ],
+    "summary": "Blaze is a typed loop language and MLIR compiler for portable ML compilation across six hardware backends, and the abstract mentions enabling live online speculative draft training alongside outperforming specialized inference engines and torch.compile."
   }
 ]
