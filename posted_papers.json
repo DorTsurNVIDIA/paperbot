@@ -13142,5 +13142,150 @@
       "speculative-decoding"
     ],
     "summary": "Blaze is a typed loop language and MLIR compiler for portable ML compilation across six hardware backends, and the abstract mentions enabling live online speculative draft training alongside outperforming specialized inference engines and torch.compile."
+  },
+  {
+    "paper_id": "arxiv:2612.13901",
+    "title": "ELIAS: Efficient LLM Inference via Adaptive Speculative Decoding in the Collaborative Edge-Cloud Continuum",
+    "url": "http://arxiv.org/abs/2612.13901v1",
+    "source": "arxiv",
+    "published_date": "2026-12-08T19:25:51+00:00",
+    "posted_at": "2026-12-10T08:40:33.507707+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "draft-model",
+      "hardware",
+      "serving",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "ELIAS proposes a collaborative edge-cloud speculative decoding framework where a lightweight edge draft model generates tokens that a cloud target model batch-verifies, using adaptive deployment and runtime length tuning. It reports up to a 1.48x speedup in edge-cloud decoding throughput over baselines."
+  },
+  {
+    "paper_id": "arxiv:2612.14213",
+    "title": "TESS: Template-Enhanced Speculative Sampling for High-Performance LLM Inference",
+    "url": "http://arxiv.org/abs/2612.14213v1",
+    "source": "arxiv",
+    "published_date": "2026-12-09T02:49:56+00:00",
+    "posted_at": "2026-12-10T08:40:33.507707+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "verification",
+      "serving"
+    ],
+    "summary": "TESS uses domain-specific template tokens as draft candidates and verifies them in a single forward pass with the target model, requiring no extra training or memory. Evaluated on vLLM with Llama-3.1, DeepSeek R1, and Qwen3, it achieves speedups of 1.1x to 4.6x, outperforming EAGLE-3 as the ratio of fixed template content increases."
+  },
+  {
+    "paper_id": "arxiv:2612.14420",
+    "title": "HiDraft: Long Context Speculative Decoding with Hierarchical Drafter KV",
+    "url": "http://arxiv.org/abs/2612.14420v1",
+    "source": "arxiv",
+    "published_date": "2026-12-09T06:21:51+00:00",
+    "posted_at": "2026-12-10T08:40:33.507707+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 8,
+    "tags": [
+      "draft-model",
+      "kv-cache",
+      "long-context",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "HiDraft is a training-free speculative decoding method that uses hierarchical drafter KV in host DRAM to give sliding-window drafters access to distant context selected by the target model during verification. It decodes up to 2.6x faster than the sliding window baseline and raises mean speedup of DFlash2 from 2.82x to 4.04x, while supporting 2.2x more concurrent serving requests at similar step latency."
+  },
+  {
+    "paper_id": "arxiv:2612.14598",
+    "title": "VistaSpec: Preventing Speculative Decoding Degradation in Long-Horizon Multimodal Agents",
+    "url": "http://arxiv.org/abs/2612.14598v1",
+    "source": "arxiv",
+    "published_date": "2026-12-09T08:56:20+00:00",
+    "posted_at": "2026-12-10T08:40:33.507707+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "draft-model",
+      "kv-cache",
+      "long-context"
+    ],
+    "summary": "VistaSpec introduces a retraining-free framework to manage drafter context and feature alignment for multimodal agents, applying Turn-Aware Context Compaction and Visually Gated Feature Rectification to prevent speculative decoding speedup erosion. Across multiple architectures and long-horizon benchmarks, the method maintains exact greedy outputs and achieves up to 5.79x decode speedup over autoregressive decoding and 2.29x–2.86x over native drafters."
+  },
+  {
+    "paper_id": "arxiv:2612.15049",
+    "title": "KFC: A Language and Compiler for Overlapping Compute and I/O on Hybrid HBM-HBF GPUs",
+    "url": "http://arxiv.org/abs/2612.15049v1",
+    "source": "arxiv",
+    "published_date": "2026-12-09T14:21:07+00:00",
+    "posted_at": "2026-12-10T08:40:33.507707+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "hardware",
+      "kv-cache",
+      "serving"
+    ],
+    "summary": "KFC is a compiler and scheduler for Hybrid HBM-HBF GPUs that decouples logical I/O schedules from physical flash bank placement to overlap compute and I/O. It retains 98.3% of write-free read throughput under erases and cuts p99 TPOT by up to 2.69x over sequential execution in LLM serving."
+  },
+  {
+    "paper_id": "arxiv:2612.15109",
+    "title": "Poppins: Why Move So Many Bytes? Accelerating Serverless LLM Cold Starts with Lossless Compressio",
+    "url": "http://arxiv.org/abs/2612.15109v1",
+    "source": "arxiv",
+    "published_date": "2026-12-09T15:04:18+00:00",
+    "posted_at": "2026-12-10T08:40:33.507707+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "kv-cache",
+      "serving"
+    ],
+    "summary": "Poppins accelerates serverless LLM cold starts using lossless weight compression and a multi-tier loading pipeline to reduce I/O bottlenecks. It achieves 1.59x faster cold starts on average and improves SLO attainment by up to 5.05x over baselines."
+  },
+  {
+    "paper_id": "arxiv:2612.15161",
+    "title": "Expert Tiering on Unified Memory: Running a 188 GB Mixture-of-Experts Model on a 128 GB GPU Workstation",
+    "url": "http://arxiv.org/abs/2612.15161v1",
+    "source": "arxiv",
+    "published_date": "2026-12-09T15:33:25+00:00",
+    "posted_at": "2026-12-10T08:40:33.507707+00:00",
+    "lane": "specdec",
+    "specdec_score": 6,
+    "inference_score": 8,
+    "tags": [
+      "mixture-of-experts",
+      "hardware",
+      "multi-token-prediction",
+      "serving",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "The paper implements a single-copy expert tiering system with prefetching for Mixture-of-Experts models on unified memory, explicitly integrating multi-token prediction (MTP) drafts and target verification/acceptance. Using this system with 60% of experts resident and MTP enabled, the method achieves a decoding speed of 30.0 tokens/s while maintaining exact output equivalence."
+  },
+  {
+    "paper_id": "arxiv:2612.15197",
+    "title": "UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving",
+    "url": "http://arxiv.org/abs/2612.15197v1",
+    "source": "arxiv",
+    "published_date": "2026-12-09T15:54:29+00:00",
+    "posted_at": "2026-12-10T08:40:33.507707+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "kv-cache",
+      "serving",
+      "long-context",
+      "attention",
+      "sparsity"
+    ],
+    "summary": "UnifiedKV is a cross-phase KV cache management system for disaggregated sparse LLM serving that pools cold KV pages in prefill GPU HBM and hot pages in decode GPU HBM accessed via NVLink. It improves SLO-constrained goodput by 1.49x-1.77x over pure-HBM vLLM and up to 5.30x over host-offloading under stricter latency SLOs."
   }
 ]
