@@ -13287,5 +13287,41 @@
       "sparsity"
     ],
     "summary": "UnifiedKV is a cross-phase KV cache management system for disaggregated sparse LLM serving that pools cold KV pages in prefill GPU HBM and hot pages in decode GPU HBM accessed via NVLink. It improves SLO-constrained goodput by 1.49x-1.77x over pure-HBM vLLM and up to 5.30x over host-offloading under stricter latency SLOs."
+  },
+  {
+    "paper_id": "arxiv:2612.09588",
+    "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
+    "url": "https://huggingface.co/papers/2612.09588",
+    "source": "huggingface",
+    "published_date": "2026-12-06T00:00:00.000Z",
+    "posted_at": "2026-12-11T01:24:08.483609+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 8,
+    "tags": [
+      "kv-cache",
+      "serving",
+      "long-context",
+      "sparsity",
+      "attention"
+    ],
+    "summary": "MFlashKV is a model-storage co-design for serving sparse attention from an HBM-SSD hierarchy, using a trained lookahead to overlap KV fetching with inference computation. It preserves model accuracy while achieving HBM-level throughput and delivering 1.5-1.8x higher output throughput than the state-of-the-art baseline."
+  },
+  {
+    "paper_id": "arxiv:2612.13933",
+    "title": "Scalable Rollout Generation for Generative Driving Simulators",
+    "url": "https://www.semanticscholar.org/paper/413d06562ba8112fe725ce01d287f0b7d5eaf48d",
+    "source": "semantic_scholar",
+    "published_date": "2026-12-08",
+    "posted_at": "2026-12-11T01:24:08.483609+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 9,
+    "tags": [
+      "speculative-decoding",
+      "verification",
+      "serving"
+    ],
+    "summary": "Speculative Rendering speculates future simulation states by rendering observations in parallel with planner execution and uses a verifier to accept or reject them based on divergence. Evaluated on GRPO post-training of AutoVLA, it reduces mean simulation-step latency from 364 to 138 ms and cuts rollout-generation cost by 42% while maintaining policy performance."
   }
 ]
