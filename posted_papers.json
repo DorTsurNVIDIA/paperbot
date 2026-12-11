@@ -13323,5 +13323,90 @@
       "serving"
     ],
     "summary": "Speculative Rendering speculates future simulation states by rendering observations in parallel with planner execution and uses a verifier to accept or reject them based on divergence. Evaluated on GRPO post-training of AutoVLA, it reduces mean simulation-step latency from 364 to 138 ms and cuts rollout-generation cost by 42% while maintaining policy performance."
+  },
+  {
+    "paper_id": "arxiv:2612.16102",
+    "title": "Don't Waste Tokens: Relaxed Resampling Speculative Decoding (RRSD) for Autoregressive Image Generation",
+    "url": "http://arxiv.org/abs/2612.16102v1",
+    "source": "arxiv",
+    "published_date": "2026-12-10T04:36:13+00:00",
+    "posted_at": "2026-12-11T09:56:23.427267+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 8,
+    "tags": [
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "RRSD modifies speculative decoding verification to continue past the first rejected token by using visual token similarity to draw replacements. It evaluates self-speculative and draft-based decoding on MS-COCO, reporting 6.06x and 6.25x speedups on LlamaGen-XL and Lumina-mGPT respectively."
+  },
+  {
+    "paper_id": "arxiv:2612.16214",
+    "title": "FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation",
+    "url": "http://arxiv.org/abs/2612.16214v1",
+    "source": "arxiv",
+    "published_date": "2026-12-10T06:36:18+00:00",
+    "posted_at": "2026-12-11T09:56:23.427267+00:00",
+    "lane": "inference",
+    "specdec_score": 2,
+    "inference_score": 9,
+    "tags": [
+      "serving",
+      "hardware",
+      "speculative-decoding"
+    ],
+    "summary": "FleetRSI is a disaggregated recursive self-improvement system for LLM serving that separates agent exploration from GPU execution and uses speculative validation to accelerate trunk verification. Evaluated on production workloads up to 128 agents and 64 GPUs, it sustains up to 86% GPU pool occupancy and reaches target serving throughput 1.58x faster than statically bound multi-agent RSI."
+  },
+  {
+    "paper_id": "arxiv:2612.16478",
+    "title": "Outlier-Preserved Quantization for Speculative Decoding",
+    "url": "http://arxiv.org/abs/2612.16478v1",
+    "source": "arxiv",
+    "published_date": "2026-12-10T10:08:13+00:00",
+    "posted_at": "2026-12-11T09:56:23.427267+00:00",
+    "lane": "specdec",
+    "specdec_score": 9,
+    "inference_score": 8,
+    "tags": [
+      "draft-model",
+      "quantization",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "OPQSpec is an acceptance-oriented quantization framework for speculative decoding that uses mixed-precision allocation to compress draft models while protecting sensitive weights. Experiments show end-to-end speedups of up to 6.06x over autoregressive target decoding and an increase in mean accepted tokens from 5.76 to 6.48 for a 7B/70B model pair."
+  },
+  {
+    "paper_id": "arxiv:2612.16914",
+    "title": "StackEvolve: Autonomous Optimization of AI Systems with Coding Agents",
+    "url": "http://arxiv.org/abs/2612.16914v1",
+    "source": "arxiv",
+    "published_date": "2026-12-10T15:18:43+00:00",
+    "posted_at": "2026-12-11T09:56:23.427267+00:00",
+    "lane": "inference",
+    "specdec_score": 3,
+    "inference_score": 9,
+    "tags": [
+      "hardware",
+      "serving",
+      "speculative-decoding",
+      "verification"
+    ],
+    "summary": "StackEvolve is a verification-first autonomous optimization framework for distributed AI systems that combines kernel, scheduling, speculative decoding, and FP8 routing patches to achieve a 2.32x whole-step speedup on verl coding-agent RL while preserving accuracy."
+  },
+  {
+    "paper_id": "arxiv:2612.17084",
+    "title": "Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models",
+    "url": "http://arxiv.org/abs/2612.17084v1",
+    "source": "arxiv",
+    "published_date": "2026-12-10T16:52:27+00:00",
+    "posted_at": "2026-12-11T09:56:23.427267+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "kv-cache",
+      "long-context"
+    ],
+    "summary": "Semantic Gravity Fields (SGF) replaces the KV cache with a fixed-size field and orbital memory for unmodified LLMs. It maintains a resident state of about 19 MB across 4K to 4M tokens and achieves an 80.7 RULER score at 2M tokens where a full-KV cache would need 25.8 GB."
   }
 ]
