@@ -13408,5 +13408,56 @@
       "long-context"
     ],
     "summary": "Semantic Gravity Fields (SGF) replaces the KV cache with a fixed-size field and orbital memory for unmodified LLMs. It maintains a resident state of about 19 MB across 4K to 4M tokens and achieves an 80.7 RULER score at 2M tokens where a full-KV cache would need 25.8 GB."
+  },
+  {
+    "paper_id": "doi:10.1109/tc.2026.3742254",
+    "title": "3D-BalTP: Exploiting Top-P Sparsity on 3D Hybrid-Bonding Architecture for Long-Context LLM Inference",
+    "url": "https://www.semanticscholar.org/paper/c0c2f6733e469683ce94eac929f1d13bc3f65a15",
+    "source": "semantic_scholar",
+    "published_date": "2027-01-01",
+    "posted_at": "2026-12-12T01:22:42.041804+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "hardware",
+      "kv-cache",
+      "long-context",
+      "sparsity"
+    ],
+    "summary": "The method proposes a 3D hybrid-bonding architecture with balanced memory access for Top-P KV sparsity to accelerate long-context LLM inference, achieving up to 4.31× higher token throughput compared to a prior PIM-based attention accelerator."
+  },
+  {
+    "paper_id": "doi:10.1109/tc.2026.3742648",
+    "title": "LoRA-Drop: Enhancing the Inference Speed for Large Language Models",
+    "url": "https://www.semanticscholar.org/paper/0af1bc0c7bb2adb292348ded452d313cb1c24627",
+    "source": "semantic_scholar",
+    "published_date": "2027-01-01",
+    "posted_at": "2026-12-12T01:22:42.041804+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "early-exit",
+      "kv-cache"
+    ],
+    "summary": "LoRA-Drop accelerates decoding by applying a temporal compute schedule that reuses previous-token hidden states with low-rank corrections for selected layers, achieving up to 2.6× faster decoding and 45-55% KV-cache reduction while maintaining accuracy."
+  },
+  {
+    "paper_id": "doi:10.1109/tc.2026.3743921",
+    "title": "NeuronInfer: Fast Large Language Model Inference on a Smartphone",
+    "url": "https://www.semanticscholar.org/paper/26d51e9d89bc614a62da7c0d7d48306cd4cfd059",
+    "source": "semantic_scholar",
+    "published_date": "2027-01-01",
+    "posted_at": "2026-12-12T01:22:42.041804+00:00",
+    "lane": "inference",
+    "specdec_score": 1,
+    "inference_score": 9,
+    "tags": [
+      "hardware",
+      "serving",
+      "sparsity"
+    ],
+    "summary": "NeuronInfer decomposes matrix operations into neuron clusters for flexible scheduling and I/O-computation pipelining on smartphones, achieving up to 27.8× speedup and becoming the first system to serve a 47B LLM on a smartphone at 11.68 tokens/s."
   }
 ]
