@@ -9,6 +9,8 @@ import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
+from agent import openrouter
+
 logger = logging.getLogger(__name__)
 
 SPECDEC_THRESHOLD = 6
@@ -126,6 +128,8 @@ class ScoringResult:
 def _get_provider_and_key() -> tuple[str, str]:
     """Determine which LLM to use from env. Returns (provider, api_key)."""
     provider = (os.environ.get("LLM_PROVIDER") or "").strip().lower()
+    if provider == "openrouter":
+        return provider, ""
     if provider not in (
         "anthropic",
         "openai",
@@ -250,6 +254,8 @@ def _call_llm(
         return _call_groq(api_key, model, prompt, max_tokens)
     if provider == "gemini":
         return _call_gemini(api_key, model, prompt, max_tokens)
+    if provider == "openrouter":
+        return openrouter.complete(model, prompt, max_tokens)
     if provider == "openai_compatible":
         base_url = os.environ.get("LLM_BASE_URL")
         if not base_url:
@@ -293,6 +299,8 @@ def _paper_timestamp(paper: object) -> float:
 
 
 def _model_name(provider: str) -> str:
+    if provider == "openrouter":
+        return openrouter.model_name()
     configured = (os.environ.get("LLM_MODEL") or "").strip()
     if configured:
         return configured
@@ -409,7 +417,7 @@ def _batch_size(provider: str) -> int:
         if value < 1:
             raise ValueError("LLM_BATCH_SIZE must be at least 1")
         return value
-    if provider == "openai_compatible":
+    if provider in {"openai_compatible", "openrouter"}:
         return OPENAI_COMPATIBLE_BATCH_SIZE
     return 1
 

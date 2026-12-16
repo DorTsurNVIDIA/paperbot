@@ -47,6 +47,12 @@ jobs:
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          OPENROUTER_SSA_TOKEN_URL: ${{ secrets.OPENROUTER_SSA_TOKEN_URL }}
+          OPENROUTER_SSA_CLIENT_ID: ${{ secrets.OPENROUTER_SSA_CLIENT_ID }}
+          OPENROUTER_SSA_CLIENT_SECRET: ${{ secrets.OPENROUTER_SSA_CLIENT_SECRET }}
+          OPENROUTER_SSA_SCOPE: ${{ secrets.OPENROUTER_SSA_SCOPE }}
+          OPENROUTER_FEDERATION_POLICY_ID: ${{ secrets.OPENROUTER_FEDERATION_POLICY_ID }}
         run: python -m agent.preflight
 
       - name: Run papers agent
@@ -59,6 +65,12 @@ jobs:
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          OPENROUTER_SSA_TOKEN_URL: ${{ secrets.OPENROUTER_SSA_TOKEN_URL }}
+          OPENROUTER_SSA_CLIENT_ID: ${{ secrets.OPENROUTER_SSA_CLIENT_ID }}
+          OPENROUTER_SSA_CLIENT_SECRET: ${{ secrets.OPENROUTER_SSA_CLIENT_SECRET }}
+          OPENROUTER_SSA_SCOPE: ${{ secrets.OPENROUTER_SSA_SCOPE }}
+          OPENROUTER_FEDERATION_POLICY_ID: ${{ secrets.OPENROUTER_FEDERATION_POLICY_ID }}
           LLM_BATCH_SIZE: ${{ vars.LLM_BATCH_SIZE }}
           INFERENCE_MAX_PAPERS: ${{ vars.INFERENCE_MAX_PAPERS }}
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}

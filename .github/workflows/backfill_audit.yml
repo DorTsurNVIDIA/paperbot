@@ -3,6 +3,11 @@ name: Backfill Audit
 on:
   workflow_dispatch:
     inputs:
+      use_openrouter:
+        description: "Test the OpenRouter workload identity without changing the scheduled provider"
+        required: false
+        default: false
+        type: boolean
       lookback_days:
         description: "Historical window to crawl (1-30 days)"
         required: true
@@ -36,8 +41,14 @@ jobs:
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
-          LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+          LLM_PROVIDER: ${{ inputs.use_openrouter && 'openrouter' || vars.LLM_PROVIDER }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          OPENROUTER_SSA_TOKEN_URL: ${{ secrets.OPENROUTER_SSA_TOKEN_URL }}
+          OPENROUTER_SSA_CLIENT_ID: ${{ secrets.OPENROUTER_SSA_CLIENT_ID }}
+          OPENROUTER_SSA_CLIENT_SECRET: ${{ secrets.OPENROUTER_SSA_CLIENT_SECRET }}
+          OPENROUTER_SSA_SCOPE: ${{ secrets.OPENROUTER_SSA_SCOPE }}
+          OPENROUTER_FEDERATION_POLICY_ID: ${{ secrets.OPENROUTER_FEDERATION_POLICY_ID }}
         run: python -m agent.preflight
 
       - name: Crawl and score without delivery or state changes
@@ -48,12 +59,19 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
-          LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+          LLM_PROVIDER: ${{ inputs.use_openrouter && 'openrouter' || vars.LLM_PROVIDER }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          OPENROUTER_SSA_TOKEN_URL: ${{ secrets.OPENROUTER_SSA_TOKEN_URL }}
+          OPENROUTER_SSA_CLIENT_ID: ${{ secrets.OPENROUTER_SSA_CLIENT_ID }}
+          OPENROUTER_SSA_CLIENT_SECRET: ${{ secrets.OPENROUTER_SSA_CLIENT_SECRET }}
+          OPENROUTER_SSA_SCOPE: ${{ secrets.OPENROUTER_SSA_SCOPE }}
+          OPENROUTER_FEDERATION_POLICY_ID: ${{ secrets.OPENROUTER_FEDERATION_POLICY_ID }}
           LLM_BATCH_SIZE: ${{ vars.LLM_BATCH_SIZE }}
           INFERENCE_MAX_PAPERS: ${{ vars.INFERENCE_MAX_PAPERS }}
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
-        run: python -m agent.backfill --days "${{ inputs.lookback_days }}"
+          LOOKBACK_DAYS: ${{ inputs.lookback_days }}
+        run: python -m agent.backfill --days "$LOOKBACK_DAYS"
 
       - name: Upload backfill report
         uses: actions/upload-artifact@v4
