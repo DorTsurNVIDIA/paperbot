@@ -56,6 +56,22 @@ For an internal or self-hosted OpenAI-compatible service, configure:
 
 Keep internal hostnames, credentials, and deployment-specific instructions out of this public repository.
 
+#### OpenRouter with workload identity
+
+Use an approved service client, scope, and federation policy from your organization.
+Save the issuer token URL, client ID, client secret, scope, and federation policy ID
+as the Actions secrets `OPENROUTER_SSA_TOKEN_URL`, `OPENROUTER_SSA_CLIENT_ID`,
+`OPENROUTER_SSA_CLIENT_SECRET`, `OPENROUTER_SSA_SCOPE`, and
+`OPENROUTER_FEDERATION_POLICY_ID`, respectively. Set the Actions variable
+`OPENROUTER_MODEL` to a specific model approved for that workload.
+
+Run **Backfill Audit** with **Test the OpenRouter workload identity** selected.
+This checks that the runner can exchange a token and call the model, then scores
+recent papers and produces a report. Review the report for failed or deferred
+papers before setting `LLM_PROVIDER=openrouter` for scheduled runs. The audit
+does not post to Slack or change seen-paper state. Each scoring process reuses its
+inference token and renews it before expiry.
+
 ### 3. Optional: configure Semantic Scholar
 
 Unauthenticated Semantic Scholar requests are frequently rate-limited. Add `SEMANTIC_SCHOLAR_API_KEY` as an Actions secret for more reliable retrieval. Paperbot retries transient 429 and 5xx responses with bounded backoff.
