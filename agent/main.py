@@ -55,6 +55,12 @@ def main() -> None:
         scoring.accepted, announce_empty=not has_pending_scoring
     )
 
+    if delivery.simulated:
+        logger.info("Simulated delivery, leaving all state unchanged")
+        if scoring.failed_ids:
+            raise RuntimeError(f"Dry run failed to score {len(scoring.failed_ids)} papers")
+        return
+
     # 5. Persist only terminal outcomes. Failed/deferred scoring and failed
     # deliveries remain unseen so a later scheduled run can retry them.
     seen.update(scoring.rejected_ids)
@@ -63,7 +69,7 @@ def main() -> None:
     save_seen(seen)
     logger.info("Saved %d total seen paper IDs", len(seen))
 
-    if delivery.delivered_ids and not delivery.simulated:
+    if delivery.delivered_ids:
         record_posted_papers(scoring.accepted, delivery.delivered_ids)
 
     if delivery.failed_ids:

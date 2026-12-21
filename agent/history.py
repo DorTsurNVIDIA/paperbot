@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-POSTED_FILE = Path(__file__).parent.parent / "posted_papers.json"
+POSTED_FILE = Path(os.getenv("PAPERBOT_STATE_DIR", Path(__file__).parent.parent)) / "posted_papers.json"
 
 
 def load_posted_papers(path: Path | None = None) -> list[dict]:

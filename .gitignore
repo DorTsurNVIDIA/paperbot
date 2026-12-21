@@ -208,3 +208,6 @@ __marimo__/
 
 # Drafts
 drafts/
+
+# Private cluster configuration, logs, scoring spool and checkpoints
+.paperbot/

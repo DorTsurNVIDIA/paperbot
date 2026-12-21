@@ -14,7 +14,7 @@ from agent.slack import post_weekly_digest
 
 logger = logging.getLogger(__name__)
 
-STATE_FILE = Path(__file__).parent.parent / "weekly_digest_state.json"
+STATE_FILE = Path(os.getenv("PAPERBOT_STATE_DIR", Path(__file__).parent.parent)) / "weekly_digest_state.json"
 WEEK_PATTERN = re.compile(r"^(\d{4})-W(\d{2})$")
 
 
