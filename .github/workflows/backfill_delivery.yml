@@ -1,5 +1,5 @@
 name: Paperbot one-time catch-up
-run-name: Paperbot December catch-up · parent
+run-name: Paperbot December catch-up · replies
 on:
   push:
     branches: [codex/dec21-paperbot-thread]
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deliver:
-    if: github.ref == 'refs/heads/codex/dec21-paperbot-thread' && github.repository == 'DorTsurNVIDIA/paperbot' && github.event.before == '34ab6582ddab5a4d5e116ceca42978b4052e626b' && github.actor == 'DorTsurNVIDIA' && github.run_attempt == 1
+    if: github.ref == 'refs/heads/codex/dec21-paperbot-thread' && github.repository == 'DorTsurNVIDIA/paperbot' && github.event.before == 'c3708003eed28133f1b424c191498d76e07599f2' && github.actor == 'DorTsurNVIDIA' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -23,52 +23,44 @@ jobs:
           messages = json.loads(r'''
           [
             {
-              "text": "📚 Paperbot catch-up · December 21\n\nAfter nine quiet days, here are five papers on speculative decoding worth catching up on.\n\n*Which draft trees are fastest?*\n<https://arxiv.org/abs/2612.18604|How Far Can Draft Trees Go?> shows why accepting more tokens can slow decoding. A single tree optimized for throughput beat native EAGLE-3 by 9.2% on average across three models and five workloads.\n\n*How do looped models draft ahead?*\n<https://arxiv.org/abs/2612.26350|LoopFlash> predicts several tokens in early loops and reuses past continuations. <https://arxiv.org/abs/2612.19421|Coherent Parallel Drafting> keeps drafts consistent across loops during sampling.\n\n*Do faster steps mean faster requests?*\n<https://arxiv.org/abs/2612.30452|Spec-MK> reports 1.24–1.33× speedups over SGLang on one B200 at batch size 1 with short contexts. In a separate study, <https://arxiv.org/abs/2612.19754|When Step-Level Gains Vanish> found a 19.7% gain in a controlled decode benchmark and a 4.2% reduction in wall time on held-out requests.\n\n🧵 *35 more papers in the thread*, grouped by topic.",
-              "blocks": [
-                {
-                  "type": "header",
-                  "text": {
-                    "type": "plain_text",
-                    "text": "📚 Paperbot catch-up · December 21",
-                    "emoji": true
-                  }
-                },
-                {
-                  "type": "section",
-                  "text": {
-                    "type": "mrkdwn",
-                    "text": "After nine quiet days, here are five papers on speculative decoding worth catching up on."
-                  }
-                },
-                {
-                  "type": "section",
-                  "text": {
-                    "type": "mrkdwn",
-                    "text": "*Which draft trees are fastest?*\n<https://arxiv.org/abs/2612.18604|How Far Can Draft Trees Go?> shows why accepting more tokens can slow decoding. A single tree optimized for throughput beat native EAGLE-3 by 9.2% on average across three models and five workloads."
-                  }
-                },
-                {
-                  "type": "section",
-                  "text": {
-                    "type": "mrkdwn",
-                    "text": "*How do looped models draft ahead?*\n<https://arxiv.org/abs/2612.26350|LoopFlash> predicts several tokens in early loops and reuses past continuations. <https://arxiv.org/abs/2612.19421|Coherent Parallel Drafting> keeps drafts consistent across loops during sampling."
-                  }
-                },
-                {
-                  "type": "section",
-                  "text": {
-                    "type": "mrkdwn",
-                    "text": "*Do faster steps mean faster requests?*\n<https://arxiv.org/abs/2612.30452|Spec-MK> reports 1.24–1.33× speedups over SGLang on one B200 at batch size 1 with short contexts. In a separate study, <https://arxiv.org/abs/2612.19754|When Step-Level Gains Vanish> found a 19.7% gain in a controlled decode benchmark and a 4.2% reduction in wall time on held-out requests."
-                  }
-                },
-                {
-                  "type": "section",
-                  "text": {
-                    "type": "mrkdwn",
-                    "text": "🧵 *35 more papers in the thread*, grouped by topic."
-                  }
-                }
-              ],
+              "text": "*1/7 · Draft trees and verification*\n• <https://arxiv.org/abs/2612.31111|CalTree-LR> — Calibrating draft probabilities for n-gram retrieval\n• <https://arxiv.org/abs/2612.26162|Ocyroe> — Learning draft trees for longer lookahead\n• <https://arxiv.org/abs/2612.26034|ReTree> — Reusing branches the target already scored\n• <https://arxiv.org/abs/2612.21876|WETAP> — Pruning token trees by probability and depth\n• <https://arxiv.org/abs/2612.18073|PivotDraft> — Redrafting beyond the first tree\n• <https://arxiv.org/abs/2612.31275|QuotaAccept> — Verifying multiple candidates sequentially\n• <https://arxiv.org/abs/2612.25280|Zero Entropy> — Fixing random bits during stochastic sampling",
+              "thread_ts": "1797846088.248289",
+              "unfurl_links": false,
+              "unfurl_media": false
+            },
+            {
+              "text": "*2/7 · Drafter training and reuse*\n• <https://arxiv.org/abs/2612.28261|LEAP> — Choosing layers for self-speculation\n• <https://arxiv.org/abs/2612.25909|DSpruce> — Correcting parallel drafts with a shortlist\n• <https://arxiv.org/abs/2612.23924|DraftBridge> — Combining neural drafts with context reuse\n• <https://arxiv.org/abs/2612.23699|DFusion> — Mixing target features for parallel drafting\n• <https://arxiv.org/abs/2612.19412|Merging specialist drafters> — Combining domain-specific EAGLE-3 models\n• <https://arxiv.org/abs/2612.23918|SpeCo> — Unifying pretraining and online co-training",
+              "thread_ts": "1797846088.248289",
+              "unfurl_links": false,
+              "unfurl_media": false
+            },
+            {
+              "text": "*3/7 · Diffusion and parallel drafting*\n• <https://arxiv.org/abs/2612.23239|SoloSpec> — Turning a frozen language model into a diffusion drafter\n• <https://arxiv.org/abs/2612.29567|TriAD> — Switching between autoregressive and diffusion modes\n• <https://arxiv.org/abs/2612.25785|OVERTONE> — Separating diffusion proposals from a changing backbone\n• <https://arxiv.org/abs/2612.30324|SparseDFlash> — Retrieving context for long video inputs\n• <https://arxiv.org/abs/2612.19852|DSparse> — Sharing sparse attention across a draft block",
+              "thread_ts": "1797846088.248289",
+              "unfurl_links": false,
+              "unfurl_media": false
+            },
+            {
+              "text": "*4/7 · Serving and evaluation*\n• <https://arxiv.org/abs/2612.31105|Padding-aware decoding> — Reusing padding slots in deterministic serving\n• <https://arxiv.org/abs/2612.17739|BudgetSpec> — Accounting for CUDA Graph boundaries in verification\n• <https://arxiv.org/abs/2612.18125|MTP acceptance curves> — Can code traces predict chat serving gains?\n• <https://arxiv.org/abs/2612.26615|Beyond KV Isolation> — Privacy risks from shared speculative histories\n• <https://arxiv.org/abs/2612.20507|LoopServe> — Scheduling individual loop steps within a token",
+              "thread_ts": "1797846088.248289",
+              "unfurl_links": false,
+              "unfurl_media": false
+            },
+            {
+              "text": "*5/7 · Memory, MoE and hardware*\n• <https://arxiv.org/abs/2612.19859|BASIL> — Speculative inference on edge FPGAs\n• <https://arxiv.org/abs/2612.19204|LuckySpec> — Pruning experts during MoE verification\n• <https://www.semanticscholar.org/paper/016891753ec6c9835d92b4280666bc78acfe076d|Liam> — Caching MoE experts on edge GPUs\n• <https://arxiv.org/abs/2612.22688|Coda> — Combining self-speculation with KV cache offloading\n• <https://arxiv.org/abs/2612.23679|CoPI> — Replaying linear attention state updates in memory\n• <https://arxiv.org/abs/2612.26609|PD Next> — Coordinating prefill and decode for sparse MoE models\n• <https://arxiv.org/abs/2612.17776|Premix> — Caching KV and recurrent states in hybrid models",
+              "thread_ts": "1797846088.248289",
+              "unfurl_links": false,
+              "unfurl_media": false
+            },
+            {
+              "text": "*6/7 · Agent workloads and RL*\n• <https://arxiv.org/abs/2612.19820|SpecSched> — Coordinating speculative decoding across agents on edge GPUs\n• <https://arxiv.org/abs/2612.28051|SAKI-RL> — Accelerating RL rollouts with proposal and verification\n• <https://arxiv.org/abs/2612.27680|TurboReflect> — Optimizing execution of agent reflection workflows",
+              "thread_ts": "1797846088.248289",
+              "unfurl_links": false,
+              "unfurl_media": false
+            },
+            {
+              "text": "*7/7 · Related work on speculative actions*\n• <https://arxiv.org/abs/2612.21689|Eidolon> — Running desktop actions speculatively\n• <https://arxiv.org/abs/2612.20946|Keep Feeding> — Planning speculative agent actions over a rolling horizon",
+              "thread_ts": "1797846088.248289",
               "unfurl_links": false,
               "unfurl_media": false
             }
