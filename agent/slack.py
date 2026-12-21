@@ -228,7 +228,7 @@ def _post_blocks(client: httpx.Client, webhook_url: str, blocks: list[dict]) -> 
         try:
             response = client.post(webhook_url, json={"blocks": blocks})
         except httpx.HTTPError as exc:
-            logger.warning("Slack request failed: %s", exc)
+            logger.warning("Slack request failed: %s", type(exc).__name__)
             response = None
 
         if response is not None and response.status_code == 200:
@@ -297,15 +297,15 @@ def post_to_slack(scored_papers, *, announce_empty: bool = True) -> DeliveryResu
         ),
         reverse=True,
     )
+    if _dry_run_enabled():
+        logger.warning("DRY_RUN is enabled — skipping Slack delivery")
+        return DeliveryResult(
+            delivered_ids={sp.paper.id for sp in scored_papers},
+            failed_ids=set(),
+            simulated=True,
+        )
     webhook_url = os.environ.get("SLACK_WEBHOOK_URL")
     if not webhook_url:
-        if _dry_run_enabled():
-            logger.warning("DRY_RUN is enabled — skipping Slack delivery")
-            return DeliveryResult(
-                delivered_ids={sp.paper.id for sp in scored_papers},
-                failed_ids=set(),
-                simulated=True,
-            )
         raise EnvironmentError(
             "SLACK_WEBHOOK_URL is not set; set DRY_RUN=true only when intentionally "
             "running without delivery"

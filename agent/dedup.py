@@ -11,7 +11,7 @@ from agent.identity import canonicalize_stored_id
 
 logger = logging.getLogger(__name__)
 
-SEEN_FILE = Path(__file__).parent.parent / "seen_papers.json"
+SEEN_FILE = Path(os.getenv("PAPERBOT_STATE_DIR", Path(__file__).parent.parent)) / "seen_papers.json"
 
 
 def load_seen() -> set[str]:

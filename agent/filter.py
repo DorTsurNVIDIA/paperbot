@@ -459,16 +459,61 @@ def _is_fatal_provider_error(exc: Exception) -> bool:
     return status_code in {401, 403, 404}
 
 
+def _score_prompt(batch, abstract_max: int | None) -> str:
+    papers_payload = []
+    for index, paper in enumerate(batch):
+        abstract = paper.abstract or ""
+        if abstract_max is not None:
+            abstract = abstract[:abstract_max]
+        papers_payload.append(
+            {
+                "index": index,
+                "title": (paper.title or "")[:800],
+                "abstract": abstract,
+            }
+        )
+    return PROMPT_TEMPLATE.format(
+        papers_json=json.dumps(papers_payload, ensure_ascii=False),
+        allowed_tags=", ".join(sorted(ALLOWED_TAGS)),
+        specdec_threshold=SPECDEC_THRESHOLD,
+        inference_threshold=INFERENCE_THRESHOLD,
+    )
+
+
+def _score_slurm(papers) -> ScoringResult:
+    from agent.slurm import run_inference
+
+    abstract_max, _ = _scoring_limits("slurm")
+    # Independent conversations let vLLM batch across papers without mixing abstracts.
+    prompts = [_score_prompt([paper], abstract_max) for paper in papers]
+    replies = run_inference(prompts)
+    accepted, rejected, failed = [], set(), set()
+    for paper, raw in zip(papers, replies):
+        try:
+            matches, negatives, errors = _parse_batch_scores(raw, [paper])
+        except (ValueError, TypeError):
+            failed.add(paper.id)
+            continue
+        accepted.extend(matches)
+        rejected.update(negatives)
+        failed.update(errors)
+    ranked, suppressed = _limit_and_rank_results(accepted)
+    return ScoringResult(ranked, rejected, failed, set(), suppressed)
+
+
 def score_and_filter(papers) -> ScoringResult:
     """Score papers without treating failed or capped requests as processed."""
     if not papers:
         return ScoringResult([], set(), set(), set())
 
+    papers = sorted(papers, key=_paper_timestamp, reverse=True)
+    if os.environ.get("LLM_PROVIDER", "").strip().lower() == "slurm":
+        return _score_slurm(papers)
+
     provider, api_key = _get_provider_and_key()
     model = _model_name(provider)
     logger.info("Using LLM: %s (%s)", provider, model)
 
-    papers = sorted(papers, key=_paper_timestamp, reverse=True)
     deferred_ids: set[str] = set()
 
     # Groq: cap number of papers and throttle to avoid 429s
@@ -521,24 +566,7 @@ def score_and_filter(papers) -> ScoringResult:
     for batch_index, batch in enumerate(batches):
         if batch_index > 0 and groq_delay_sec > 0:
             time.sleep(groq_delay_sec)
-        papers_payload = []
-        for index, paper in enumerate(batch):
-            abstract = paper.abstract or ""
-            if abstract_max is not None:
-                abstract = abstract[:abstract_max]
-            papers_payload.append(
-                {
-                    "index": index,
-                    "title": (paper.title or "")[:800],
-                    "abstract": abstract,
-                }
-            )
-        prompt = PROMPT_TEMPLATE.format(
-            papers_json=json.dumps(papers_payload, ensure_ascii=False),
-            allowed_tags=", ".join(sorted(ALLOWED_TAGS)),
-            specdec_threshold=SPECDEC_THRESHOLD,
-            inference_threshold=INFERENCE_THRESHOLD,
-        )
+        prompt = _score_prompt(batch, abstract_max)
         try:
             raw = _call_llm(
                 provider, api_key, model, prompt, max_tokens * len(batch)

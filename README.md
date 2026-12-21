@@ -20,6 +20,10 @@ Every qualifying specdec paper is posted first. Each run then posts at most the 
 
 The twice-daily schedule catches papers missed by a delayed run without posting known papers again.
 
+## Slurm alternative
+
+To run scheduled discovery, offline vLLM scoring and Slack delivery on a cluster, see the [Slurm setup and migration guide](docs/slurm.md). Keep only one production scheduler active.
+
 ## Setup
 
 ### 1. Create a Slack Incoming Webhook
