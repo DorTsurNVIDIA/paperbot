@@ -1,78 +1,64 @@
-name: Backfill Slack Delivery
-
+name: Paperbot one-time catch-up
+run-name: Paperbot December catch-up · ${{ inputs.phase }}
 on:
   workflow_dispatch:
     inputs:
-      audit_run_id:
-        description: "Successful Backfill Audit workflow run ID"
+      phase:
+        required: true
+        type: choice
+        options: [check, parent, replies]
+      approved:
         required: true
         type: string
-      expected_count:
-        description: "Exact accepted-paper count required before posting"
-        required: true
-        default: "16"
+      parent_ts:
+        required: false
         type: string
-      label:
-        description: "Catch-up label shown in Slack"
-        required: true
-        default: "14-day recovery · Aug 13–27, 2026"
-        type: string
-      confirm_delivery:
-        description: "I approve one live Slack catch-up message"
-        required: true
-        default: false
-        type: boolean
-
-permissions:
-  actions: read
-  contents: read
-
+permissions: {}
 concurrency:
   group: paperbot-production
   cancel-in-progress: false
-
 jobs:
   deliver:
+    if: github.ref == 'refs/heads/codex/dec21-paperbot-thread' && github.repository == 'DorTsurNVIDIA/paperbot' && github.actor == 'DorTsurNVIDIA' && github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-      REPORT_PATH: audit-artifact/paperbot-backfill-${{ inputs.audit_run_id }}/backfill_report.json
-
+    timeout-minutes: 3
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Download approved audit artifact
+      - name: Validate the approved digest and send only the requested phase
+        shell: python
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh run download "${{ inputs.audit_run_id }}" --dir audit-artifact
-
-      - name: Validate exact selection without posting
-        env:
-          DRY_RUN: true
-        run: >-
-          python -m agent.backfill_delivery
-          --report "$REPORT_PATH"
-          --expected-count "${{ inputs.expected_count }}"
-          --label "${{ inputs.label }}"
-
-      - name: Post one dedicated Slack catch-up message
-        if: ${{ inputs.confirm_delivery }}
-        env:
-          CONFIRM_BACKFILL_POST: true
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-        run: >-
-          python -m agent.backfill_delivery
-          --report "$REPORT_PATH"
-          --expected-count "${{ inputs.expected_count }}"
-          --label "${{ inputs.label }}"
+        run: |
+          import hashlib, json, os, re, time, http.client
+          with open(os.environ['GITHUB_EVENT_PATH']) as f:
+              inputs = json.load(f)['inputs']
+          body = inputs['approved']
+          if hashlib.sha256(body.encode()).hexdigest() != '6f96ff70a30921743c355a49d55bd1060fec142e1bb667b68da12ae1194ec6c7':
+              raise SystemExit('Unrecognized digest')
+          data = json.loads(body)
+          phase, ts = inputs['phase'], inputs.get('parent_ts', '')
+          hook = os.environ.get('SLACK_WEBHOOK_URL','').strip()
+          if not re.fullmatch(r'https://hooks[.]slack[.]com/services/[A-Za-z0-9_/-]+', hook):
+              raise SystemExit('Missing or invalid Slack webhook')
+          if phase == 'check' and not ts:
+              print('Approved digest and webhook configuration validated. No posting.')
+              raise SystemExit(0)
+          if phase == 'parent' and not ts:
+              messages = [data['parent']]
+          elif phase == 'replies' and re.fullmatch(r'[0-9]{10}[.][0-9]{6}', ts):
+              messages = [dict(reply, thread_ts=ts) for reply in data['replies']]
+          else:
+              raise SystemExit('Invalid phase or parent')
+          for i,msg in enumerate(messages,1):
+              if i > 1:
+                  time.sleep(1.5)
+              try:
+                  conn = http.client.HTTPSConnection('hooks.slack.com',timeout=20)
+                  conn.request('POST',hook[len('https://hooks.slack.com'):],json.dumps(msg).encode(),{'Content-Type':'application/json'})
+                  response = conn.getresponse()
+                  ok = response.status == 200 and response.read().strip() == b'ok'
+                  conn.close()
+              except Exception:
+                  raise SystemExit('Uncertain delivery. Check Slack before proceeding.') from None
+              if not ok:
+                  raise SystemExit('Slack rejected delivery. Inspect thread.')
+              print('Confirmed message', i, flush=True)
