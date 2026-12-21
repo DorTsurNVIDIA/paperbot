@@ -1,85 +1,78 @@
-name: Paperbot one-time catch-up
-run-name: Paperbot December catch-up · replies
+name: Backfill Slack Delivery
+
 on:
-  push:
-    branches: [codex/dec21-paperbot-thread]
-    paths: [.github/workflows/backfill_delivery.yml]
-permissions: {}
+  workflow_dispatch:
+    inputs:
+      audit_run_id:
+        description: "Successful Backfill Audit workflow run ID"
+        required: true
+        type: string
+      expected_count:
+        description: "Exact accepted-paper count required before posting"
+        required: true
+        default: "16"
+        type: string
+      label:
+        description: "Catch-up label shown in Slack"
+        required: true
+        default: "14-day recovery · Aug 13–27, 2026"
+        type: string
+      confirm_delivery:
+        description: "I approve one live Slack catch-up message"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  actions: read
+  contents: read
+
 concurrency:
   group: paperbot-production
   cancel-in-progress: false
+
 jobs:
   deliver:
-    if: github.ref == 'refs/heads/codex/dec21-paperbot-thread' && github.repository == 'DorTsurNVIDIA/paperbot' && github.event.before == 'c3708003eed28133f1b424c191498d76e07599f2' && github.actor == 'DorTsurNVIDIA' && github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 10
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      REPORT_PATH: audit-artifact/paperbot-backfill-${{ inputs.audit_run_id }}/backfill_report.json
+
     steps:
-      - name: Validate the approved digest and send only the requested phase
-        shell: python
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download approved audit artifact
         env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "${{ inputs.audit_run_id }}" --dir audit-artifact
+
+      - name: Validate exact selection without posting
+        env:
+          DRY_RUN: true
+        run: >-
+          python -m agent.backfill_delivery
+          --report "$REPORT_PATH"
+          --expected-count "${{ inputs.expected_count }}"
+          --label "${{ inputs.label }}"
+
+      - name: Post one dedicated Slack catch-up message
+        if: ${{ inputs.confirm_delivery }}
+        env:
+          CONFIRM_BACKFILL_POST: true
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-        run: |
-          import json, os, re, time, http.client
-          messages = json.loads(r'''
-          [
-            {
-              "text": "*1/7 · Draft trees and verification*\n• <https://arxiv.org/abs/2612.31111|CalTree-LR> — Calibrating draft probabilities for n-gram retrieval\n• <https://arxiv.org/abs/2612.26162|Ocyroe> — Learning draft trees for longer lookahead\n• <https://arxiv.org/abs/2612.26034|ReTree> — Reusing branches the target already scored\n• <https://arxiv.org/abs/2612.21876|WETAP> — Pruning token trees by probability and depth\n• <https://arxiv.org/abs/2612.18073|PivotDraft> — Redrafting beyond the first tree\n• <https://arxiv.org/abs/2612.31275|QuotaAccept> — Verifying multiple candidates sequentially\n• <https://arxiv.org/abs/2612.25280|Zero Entropy> — Fixing random bits during stochastic sampling",
-              "thread_ts": "1797846088.248289",
-              "unfurl_links": false,
-              "unfurl_media": false
-            },
-            {
-              "text": "*2/7 · Drafter training and reuse*\n• <https://arxiv.org/abs/2612.28261|LEAP> — Choosing layers for self-speculation\n• <https://arxiv.org/abs/2612.25909|DSpruce> — Correcting parallel drafts with a shortlist\n• <https://arxiv.org/abs/2612.23924|DraftBridge> — Combining neural drafts with context reuse\n• <https://arxiv.org/abs/2612.23699|DFusion> — Mixing target features for parallel drafting\n• <https://arxiv.org/abs/2612.19412|Merging specialist drafters> — Combining domain-specific EAGLE-3 models\n• <https://arxiv.org/abs/2612.23918|SpeCo> — Unifying pretraining and online co-training",
-              "thread_ts": "1797846088.248289",
-              "unfurl_links": false,
-              "unfurl_media": false
-            },
-            {
-              "text": "*3/7 · Diffusion and parallel drafting*\n• <https://arxiv.org/abs/2612.23239|SoloSpec> — Turning a frozen language model into a diffusion drafter\n• <https://arxiv.org/abs/2612.29567|TriAD> — Switching between autoregressive and diffusion modes\n• <https://arxiv.org/abs/2612.25785|OVERTONE> — Separating diffusion proposals from a changing backbone\n• <https://arxiv.org/abs/2612.30324|SparseDFlash> — Retrieving context for long video inputs\n• <https://arxiv.org/abs/2612.19852|DSparse> — Sharing sparse attention across a draft block",
-              "thread_ts": "1797846088.248289",
-              "unfurl_links": false,
-              "unfurl_media": false
-            },
-            {
-              "text": "*4/7 · Serving and evaluation*\n• <https://arxiv.org/abs/2612.31105|Padding-aware decoding> — Reusing padding slots in deterministic serving\n• <https://arxiv.org/abs/2612.17739|BudgetSpec> — Accounting for CUDA Graph boundaries in verification\n• <https://arxiv.org/abs/2612.18125|MTP acceptance curves> — Can code traces predict chat serving gains?\n• <https://arxiv.org/abs/2612.26615|Beyond KV Isolation> — Privacy risks from shared speculative histories\n• <https://arxiv.org/abs/2612.20507|LoopServe> — Scheduling individual loop steps within a token",
-              "thread_ts": "1797846088.248289",
-              "unfurl_links": false,
-              "unfurl_media": false
-            },
-            {
-              "text": "*5/7 · Memory, MoE and hardware*\n• <https://arxiv.org/abs/2612.19859|BASIL> — Speculative inference on edge FPGAs\n• <https://arxiv.org/abs/2612.19204|LuckySpec> — Pruning experts during MoE verification\n• <https://www.semanticscholar.org/paper/016891753ec6c9835d92b4280666bc78acfe076d|Liam> — Caching MoE experts on edge GPUs\n• <https://arxiv.org/abs/2612.22688|Coda> — Combining self-speculation with KV cache offloading\n• <https://arxiv.org/abs/2612.23679|CoPI> — Replaying linear attention state updates in memory\n• <https://arxiv.org/abs/2612.26609|PD Next> — Coordinating prefill and decode for sparse MoE models\n• <https://arxiv.org/abs/2612.17776|Premix> — Caching KV and recurrent states in hybrid models",
-              "thread_ts": "1797846088.248289",
-              "unfurl_links": false,
-              "unfurl_media": false
-            },
-            {
-              "text": "*6/7 · Agent workloads and RL*\n• <https://arxiv.org/abs/2612.19820|SpecSched> — Coordinating speculative decoding across agents on edge GPUs\n• <https://arxiv.org/abs/2612.28051|SAKI-RL> — Accelerating RL rollouts with proposal and verification\n• <https://arxiv.org/abs/2612.27680|TurboReflect> — Optimizing execution of agent reflection workflows",
-              "thread_ts": "1797846088.248289",
-              "unfurl_links": false,
-              "unfurl_media": false
-            },
-            {
-              "text": "*7/7 · Related work on speculative actions*\n• <https://arxiv.org/abs/2612.21689|Eidolon> — Running desktop actions speculatively\n• <https://arxiv.org/abs/2612.20946|Keep Feeding> — Planning speculative agent actions over a rolling horizon",
-              "thread_ts": "1797846088.248289",
-              "unfurl_links": false,
-              "unfurl_media": false
-            }
-          ]
-          ''')
-          hook = os.environ.get('SLACK_WEBHOOK_URL','').strip()
-          if not re.fullmatch(r'https://hooks[.]slack[.]com/services/[A-Za-z0-9_/-]+', hook):
-              raise SystemExit('Missing or invalid Slack webhook')
-          for i,msg in enumerate(messages,1):
-              if i > 1:
-                  time.sleep(1.5)
-              try:
-                  conn = http.client.HTTPSConnection('hooks.slack.com',timeout=20)
-                  conn.request('POST',hook[len('https://hooks.slack.com'):],json.dumps(msg).encode(),{'Content-Type':'application/json'})
-                  response = conn.getresponse()
-                  ok = response.status == 200 and response.read().strip() == b'ok'
-                  conn.close()
-              except Exception:
-                  raise SystemExit('Uncertain delivery. Check Slack before proceeding.') from None
-              if not ok:
-                  raise SystemExit('Slack rejected delivery. Inspect thread.')
-              print('Confirmed message', i, flush=True)
+        run: >-
+          python -m agent.backfill_delivery
+          --report "$REPORT_PATH"
+          --expected-count "${{ inputs.expected_count }}"
+          --label "${{ inputs.label }}"
