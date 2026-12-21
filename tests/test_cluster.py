@@ -46,7 +46,7 @@ class ClusterTests(unittest.TestCase):
 
     def test_one_job_for_all_prompts_with_offline_engine(self):
         def response(text, reason="stop"):
-            return SimpleNamespace(outputs=[SimpleNamespace(text=text, finish_reason=reason)])
+            return SimpleNamespace(outputs=[SimpleNamespace(text=text, finish_reason=reason, token_ids=[1, 2])])
         engine = Mock()
         engine.chat.return_value = [
             response("<think>test</think>" + answer(9)), response(answer(1)),
@@ -74,7 +74,19 @@ class ClusterTests(unittest.TestCase):
         self.assertEqual([item.paper.id for item in results.accepted], ["a"])
         self.assertEqual(results.rejected_ids, {"b"})
         self.assertEqual(results.failed_ids, {"c", "d"})
-        self.assertFalse(list(self.base.iterdir()))
+        self.assertFalse(module.SamplingParams.call_args.kwargs["skip_special_tokens"])
+        diagnostics = (self.base / "last-diagnostics.json").read_text()
+        self.assertTrue(json.loads(diagnostics)[0]["boundary"])
+        self.assertNotIn("test", diagnostics)
+        self.assertEqual(len(list(self.base.iterdir())), 1)
+
+    def test_qwen4_prefill_and_special_end_markers(self):
+        for ending in ["<|im_end|>", "<|endoftext|>", ""]:
+            output = SimpleNamespace(finish_reason="stop",
+                text="private content\n</think>\n" + answer(9) + ending)
+            self.assertEqual(vllm_worker._answer(output), answer(9))
+        self.assertEqual(vllm_worker._answer(
+            SimpleNamespace(finish_reason="length", text=answer(9))), "")
 
     def test_empty_skips_gpu(self):
         with patch("agent.slurm.subprocess.run") as submit:

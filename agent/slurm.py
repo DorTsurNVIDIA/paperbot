@@ -83,6 +83,9 @@ def run_inference(prompts: list[str]) -> list[str]:
                 # Private spool, no worker logs in the Slack-facing process output.
                 log.replace(spool / (work.name + ".failed.log"))
             raise RuntimeError(f"Slurm scoring failed ({job_id or 'submission'}), see {spool}")
+        diagnostics = work / "diagnostics.json"
+        if diagnostics.is_file():
+            diagnostics.replace(spool / "last-diagnostics.json")
         rows = json.loads((work / "results.json").read_text(encoding="utf-8"))
         if (not isinstance(rows, list) or len(rows) != len(prompts)
                 or not all(isinstance(row, str) for row in rows)):

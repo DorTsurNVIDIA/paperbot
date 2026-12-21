@@ -134,7 +134,8 @@ def _smoke() -> None:
     print("Rejected:", sorted(outcome.rejected_ids))
     if ({s.paper.id for s in outcome.accepted if s.is_specdec} != {"draft"}
             or outcome.rejected_ids != {"other"}):
-        raise RuntimeError("Score check failed. Review worker logs and model settings.")
+        print("Failed IDs:", sorted(outcome.failed_ids))
+        raise RuntimeError("Score check failed. Review .paperbot/spool/last-diagnostics.json")
 
 
 def dispatch(action: str) -> None:
